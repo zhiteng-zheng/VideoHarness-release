@@ -1,8 +1,8 @@
 VideoHarness
 
-The root Apache-2.0 license applies to the original repository software and documentation.
-External model weights, third-party footage, music and separately distributed media
-remain subject to their respective terms.
+The MIT license applies to the original VideoHarness software and documentation.
+Paper figures, external model weights, third-party footage, music, and separately
+distributed media remain subject to their respective terms.
 
 The factual research adapter incorporates modified Gen-Searcher search and browse
 tools. See auto_video/web_search/vendor/gen_searcher/ for the pinned upstream

@@ -5,4 +5,4 @@ title: "VideoHarness: Evidence-Constrained Video Editing with Agentic Search"
 authors:
   - name: "VideoHarness contributors"
 repository-code: https://github.com/zhiteng-zheng/VideoHarness-release
-license: Apache-2.0
+license: MIT

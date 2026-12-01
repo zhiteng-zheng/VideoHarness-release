@@ -65,6 +65,6 @@ cohorts. The summarizer builds tables from your evaluation CSVs.
 
 ## License
 
-Code is licensed under [Apache-2.0](LICENSE). The factual research adapter incorporates the released
-Gen-Searcher web tools. See [upstream attribution and licenses](auto_video/web_search/vendor/gen_searcher/)
+The original VideoHarness code is licensed under [MIT](LICENSE). The factual
+research adapter incorporates the released Gen-Searcher web tools. See [upstream attribution and licenses](auto_video/web_search/vendor/gen_searcher/)
 and [NOTICE](NOTICE).
