@@ -6,6 +6,8 @@ Video Harness researches a topic when additional evidence helps, then writes
 the narration before selecting footage. It assigns shots jointly using visual
 evidence, measured speech timing, and footage-use constraints.
 
+[![Video Harness teaser showing the Panama Canal example](docs/teaser.png)](docs/teaser.pdf)
+
 ## Selected videos
 
 | Video | Duration |
@@ -15,24 +17,6 @@ evidence, measured speech timing, and footage-use constraints.
 | [Replacing a Bicycle Chain, Step by Step](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/04_Replacing_a_Bicycle_Chain_Step_by_Step.mp4) | 3:16 |
 
 [See all 30 original videos](https://github.com/zhiteng-zheng/VideoHarness-release/releases/tag/showcase-30)
-
-## How it works
-
-```mermaid
-flowchart LR
-    brief["User brief"] --> route{"Research needed?"}
-    route -->|Yes| research["Agentic fact research"]
-    route -->|No| script["Narration and visual units"]
-    research --> script
-    script --> footage["Footage retrieval and verification"]
-    script --> timing["Voice synthesis and speech timing"]
-    footage --> assign["Global shot assignment"]
-    timing --> assign
-    assign -->|Feasible edit| render["Render and validate"]
-    assign -->|Material gap| repair{"Targeted repair"}
-    repair -->|Retrieve footage| footage
-    repair -->|Revise narration| script
-```
 
 ## Quick start
 
@@ -81,6 +65,6 @@ cohorts. The summarizer builds tables from your evaluation CSVs.
 
 ## License
 
-[Apache-2.0](LICENSE). The factual research adapter incorporates the released
+Code is licensed under [Apache-2.0](LICENSE). The factual research adapter incorporates the released
 Gen-Searcher web tools. See [upstream attribution and licenses](auto_video/web_search/vendor/gen_searcher/)
 and [NOTICE](NOTICE).
