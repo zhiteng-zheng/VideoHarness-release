@@ -1,14 +1,24 @@
-# VideoHarness
+# Video Harness: Evidence-Constrained Video Editing with Agentic Search
 
-**Evidence-Constrained Video Editing with Agentic Search**
+**Zhiteng Zheng · Xiangyu Yue**
 
-VideoHarness turns a brief and source footage into a narrated, subtitled
-video. It writes the narration before selecting footage and assigns shots
-against visual evidence and measured speech timings.
+[Paper](https://arxiv.org/abs/2611.39366) · [Videos](#selected-videos) · [Quick start](#quick-start) · [Evaluation](evaluation/)
 
-[Quick start](#quick-start) · [Synthetic example](examples/) ·
-[Evaluation](evaluation/) · [Selected videos](https://github.com/zhiteng-zheng/VideoHarness-release/releases/tag/showcase-30) ·
-[Citation](#citation)
+Video Harness researches a topic when additional evidence helps, then writes
+the narration before selecting footage. It assigns shots jointly using visual
+evidence, measured speech timing, and footage-use constraints.
+
+## Selected videos
+
+| Video | Duration |
+| --- | ---: |
+| [How Microchips Are Made](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/01_How_Microchips_Are_Made.mp4) | 3:50 |
+| [Why AI Is Straining Data-Center Power Supplies](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/02_Why_AI_Is_Straining_Data_Center_Power_Supplies.mp4) | 3:42 |
+| [Replacing a Bicycle Chain, Step by Step](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/04_Replacing_a_Bicycle_Chain_Step_by_Step.mp4) | 3:16 |
+
+[See all 30 original videos](https://github.com/zhiteng-zheng/VideoHarness-release/releases/tag/showcase-30)
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -16,19 +26,20 @@ flowchart LR
     route -->|Yes| research["Agentic fact research"]
     route -->|No| script["Narration and visual units"]
     research --> script
-    script --> retrieve["Footage retrieval and visual verification"]
-    script --> speech["Voice synthesis and speech timing"]
-    retrieve --> assign["Global shot assignment"]
-    speech --> assign
-    assign --> render["Render and validate"]
-    assign -->|Material gap| repair["Retrieve more footage or revise narration"]
-    repair --> script
+    script --> footage["Footage retrieval and verification"]
+    script --> timing["Voice synthesis and speech timing"]
+    footage --> assign["Global shot assignment"]
+    timing --> assign
+    assign -->|Feasible edit| render["Render and validate"]
+    assign -->|Material gap| repair{"Targeted repair"}
+    repair -->|Retrieve footage| footage
+    repair -->|Revise narration| script
 ```
 
 ## Quick start
 
-Use Python 3.11 with FFmpeg and FFprobe on PATH. Install the pinned
-dependencies into an isolated environment.
+Install Python 3.11, FFmpeg, and FFprobe. Run the offline example from a clone
+of this repository.
 
 ```sh
 python -m venv .venv
@@ -37,17 +48,15 @@ python -m pip install -r requirements.txt
 python -m examples.synthetic_demo --output-dir runs/synthetic
 ```
 
-The synthetic demo creates its own source footage and produces
-`runs/synthetic/video/media_production/final.mp4`. For live planning,
-vision and speech services, see [provider setup](docs/providers.md).
+The [synthetic example](examples/) renders
+`runs/synthetic/video/media_production/final.mp4` from generated inputs.
 
 ## Produce a video
 
-For the first production run, prepare a local CLIProxy service exposing
-`gpt-6-astra` and `gpt-5.6-sol`, one or more local source videos, a MiniMax
-TTS key, and the local Whisper worker and model. Point `CLIPROXY_CONFIG`
-to your own YAML and set `MINIMAX_API_KEY`. See
-[production prerequisites](docs/providers.md) for model capabilities and setup.
+Follow the [provider setup](docs/providers.md) to configure your local CLIProxy
+with `gpt-6-astra` and `gpt-5.6-sol`, set `CLIPROXY_CONFIG` and
+`MINIMAX_API_KEY`, and install the local Whisper worker and model. Provide one
+or more source clips with `--source`.
 
 ```sh
 python -m auto_video.multi_source.agent_cli run \
@@ -58,10 +67,8 @@ python -m auto_video.multi_source.agent_cli run \
   --asr-mode faster-whisper --tts-backend minimax --realtime-research off
 ```
 
-Pass `--realtime-research auto` to enable the fact-research decision.
-YouTube acquisition, chapter transition cards and background music are
-available as explicit CLI options. Inspect or resume with the same
-output directory:
+Set `SERPER_API_KEY` and use `--realtime-research auto` for adaptive
+research. Use the same output directory to inspect or resume a run.
 
 ```sh
 python -m auto_video.multi_source.agent_cli inspect --output-dir runs/coffee
@@ -70,19 +77,26 @@ python -m auto_video.multi_source.agent_cli resume --output-dir runs/coffee
 
 ## Evaluation
 
-The [evaluation package](evaluation/) contains the 114-topic evaluation set,
-task contracts, model-judge protocols and an offline table summarizer for
-your evaluation outputs. It also includes the frozen Search ON/OFF and
-component-ablation cohorts.
+The [evaluation package](evaluation/) provides the 114-topic evaluation set,
+task contracts, judging prompts, and frozen Search ON/OFF and component-ablation
+cohorts. The summarizer builds tables from your evaluation CSVs.
 
 ## Citation
 
-Associated manuscript: *VideoHarness: Evidence-Constrained Video Editing
-with Agentic Search*. Use [CITATION.cff](CITATION.cff) to cite the software.
+```bibtex
+@misc{zheng2026videoharness,
+  title         = {{Video Harness}: Evidence-Constrained Video Editing with Agentic Search},
+  author        = {Zhiteng Zheng and Xiangyu Yue},
+  year          = {2026},
+  eprint        = {2611.39366},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.39366}
+}
+```
 
 ## License
 
-VideoHarness software uses [Apache-2.0](LICENSE). The factual research
-adapter is based on the released Gen-Searcher web tools. See
-[upstream attribution and licenses](auto_video/web_search/vendor/gen_searcher/)
-and [NOTICE](NOTICE) for scope.
+[Apache-2.0](LICENSE). The factual research adapter incorporates the released
+Gen-Searcher web tools. See [upstream attribution and licenses](auto_video/web_search/vendor/gen_searcher/)
+and [NOTICE](NOTICE).
