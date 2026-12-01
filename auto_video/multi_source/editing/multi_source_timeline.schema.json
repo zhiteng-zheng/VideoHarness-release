@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/multi_source_timeline.schema.json",
+  "title": "Multi-Source Timeline 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "project_id", "corpus_fingerprint", "narrative_beats_fingerprint", "routing_plan_fingerprint", "candidate_pool_fingerprint", "assignment_fingerprint", "clips", "duration", "source_ids_used", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "project_id": {"type": "string", "minLength": 1},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"}, "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"},
+    "routing_plan_fingerprint": {"$ref": "#/$defs/sha256"}, "candidate_pool_fingerprint": {"$ref": "#/$defs/sha256"},
+    "assignment_fingerprint": {"$ref": "#/$defs/sha256"}, "clips": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/clip"}},
+    "duration": {"type": "number", "exclusiveMinimum": 0},
+    "source_ids_used": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "clip": {
+      "type": "object", "additionalProperties": false,
+      "required": ["clip_id", "beat_id", "assignment_id", "source_id", "source_path", "qualified_shot_id", "shot_id", "source_in", "source_out", "timeline_in", "timeline_out"],
+      "properties": {
+        "clip_id": {"type": "string", "pattern": "^clip_[0-9]{4,}$"}, "beat_id": {"type": "string", "minLength": 1},
+        "assignment_id": {"type": "string", "pattern": "^assignment_[0-9]{4,}$"}, "source_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "source_path": {"type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!\\\\)(?!~)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "qualified_shot_id": {"type": "string", "pattern": "^[^:]+::[^:]+$"}, "shot_id": {"type": "string", "minLength": 1},
+        "source_in": {"type": "number", "minimum": 0}, "source_out": {"type": "number", "exclusiveMinimum": 0},
+        "timeline_in": {"type": "number", "minimum": 0}, "timeline_out": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  }
+}

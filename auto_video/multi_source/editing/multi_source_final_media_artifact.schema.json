@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/multi_source_final_media_artifact.schema.json",
+  "title": "Multi-Source Final Media Artifact 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "project_id", "timeline_fingerprint", "narration_sha256", "render_config_fingerprint", "output_path", "duration", "width", "height", "fps", "video_codec", "audio_codec", "sample_rate", "channels", "file_size", "sha256", "subtitle_ass_path", "subtitle_srt_path", "subtitle_backend", "input_sources", "command_log", "decode_success", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "project_id": {"type": "string", "minLength": 1},
+    "timeline_fingerprint": {"$ref": "#/$defs/sha256"}, "narration_sha256": {"$ref": "#/$defs/sha256"},
+    "render_config_fingerprint": {"$ref": "#/$defs/sha256"},
+    "output_path": {"$ref": "#/$defs/path"}, "duration": {"type": "number", "exclusiveMinimum": 0},
+    "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "fps": {"type": "number", "exclusiveMinimum": 0},
+    "video_codec": {"const": "h264"}, "audio_codec": {"const": "aac"}, "sample_rate": {"type": "integer", "minimum": 1},
+    "channels": {"type": "integer", "minimum": 1}, "file_size": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha256"},
+    "subtitle_ass_path": {"$ref": "#/$defs/path"}, "subtitle_srt_path": {"$ref": "#/$defs/path"},
+    "subtitle_backend": {"enum": ["ass", "drawtext"]}, "command_log": {"$ref": "#/$defs/path"}, "decode_success": {"type": "boolean"},
+    "input_sources": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["source_id", "input_index", "source_path"], "properties": {"source_id": {"type": "string", "minLength": 1}, "input_index": {"type": "integer", "minimum": 0}, "source_path": {"$ref": "#/$defs/path"}}}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!\\\\)(?!~)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"}
+  }
+}

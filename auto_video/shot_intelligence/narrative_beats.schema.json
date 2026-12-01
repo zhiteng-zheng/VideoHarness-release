@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/narrative_beats.schema.json",
+  "title": "Narrative Beats",
+  "type": "object",
+  "required": ["schema_version", "source_script", "planner", "beats"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0.0", "1.1.0"]},
+    "source_script": {"type": "string"},
+    "planner": {"type": "object"},
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/beat"},
+          {"$ref": "#/$defs/legacyBeat"}
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"const": "1.1.0"}}},
+      "then": {
+        "properties": {
+          "beats": {"items": {"$ref": "#/$defs/beat"}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": "1.0.0"}}},
+      "then": {
+        "properties": {
+          "beats": {"items": {"$ref": "#/$defs/legacyBeat"}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "entities": {
+      "type": "object",
+      "required": ["people", "locations", "events"],
+      "properties": {
+        "people": {"$ref": "#/$defs/stringArray"},
+        "locations": {"$ref": "#/$defs/stringArray"},
+        "events": {"$ref": "#/$defs/stringArray"}
+      },
+      "additionalProperties": false
+    },
+    "visualRequirements": {
+      "type": "object",
+      "required": [
+        "required_entities",
+        "required_actions",
+        "preferred_scene_types",
+        "negative_constraints"
+      ],
+      "properties": {
+        "required_entities": {"$ref": "#/$defs/stringArray"},
+        "required_actions": {"$ref": "#/$defs/stringArray"},
+        "preferred_scene_types": {"$ref": "#/$defs/stringArray"},
+        "negative_constraints": {"$ref": "#/$defs/stringArray"},
+        "required_entity_anchors": {"$ref": "#/$defs/stringArray"},
+        "required_action_anchors": {"$ref": "#/$defs/stringArray"},
+        "spoken_spans": {"type": "array", "items": {"$ref": "#/$defs/spokenVisualSpan"}}
+      },
+      "additionalProperties": false
+    },
+    "spokenVisualSpan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["end_anchor", "type", "visual_support_requirement", "required_entities", "required_actions", "preferred_scene_types", "negative_constraints", "allowed_source_ids"],
+      "properties": {
+        "end_anchor": {"type": "string", "minLength": 1},
+        "type": {"enum": ["factual_event", "concrete_action", "biographical_fact", "quotation_or_testimonial", "opinion_or_evaluation", "emotional_statement", "narrative_transition", "rhetorical_statement"]},
+        "visual_support_requirement": {"enum": ["direct_evidence_required", "speaker_attribution_preferred", "contextual_support_allowed", "neutral_bridge_allowed", "visual_support_optional"]},
+        "required_entities": {"$ref": "#/$defs/stringArray"},
+        "required_actions": {"$ref": "#/$defs/stringArray"},
+        "preferred_scene_types": {"allOf": [{"$ref": "#/$defs/stringArray"}], "minItems": 1},
+        "negative_constraints": {"$ref": "#/$defs/stringArray"},
+        "allowed_source_ids": {"allOf": [{"$ref": "#/$defs/stringArray"}], "minItems": 1}
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": [
+        "beat_id",
+        "text",
+        "type",
+        "entities",
+        "time_period",
+        "visual_requirements",
+        "visual_support_requirement",
+        "importance"
+      ],
+      "properties": {
+        "beat_id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": [
+            "factual_event",
+            "concrete_action",
+            "biographical_fact",
+            "quotation_or_testimonial",
+            "opinion_or_evaluation",
+            "emotional_statement",
+            "narrative_transition",
+            "rhetorical_statement"
+          ]
+        },
+        "entities": {"$ref": "#/$defs/entities"},
+        "time_period": {"type": "string", "minLength": 1},
+        "visual_requirements": {"$ref": "#/$defs/visualRequirements"},
+        "visual_support_requirement": {
+          "type": "string",
+          "enum": [
+            "direct_evidence_required",
+            "speaker_attribution_preferred",
+            "contextual_support_allowed",
+            "neutral_bridge_allowed",
+            "visual_support_optional"
+          ]
+        },
+        "importance": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "legacyBeat": {
+      "type": "object",
+      "required": [
+        "beat_id",
+        "text",
+        "type",
+        "entities",
+        "time_period",
+        "visual_requirements",
+        "importance"
+      ],
+      "properties": {
+        "beat_id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": ["fact", "event", "emotional", "transition"]
+        },
+        "entities": {"$ref": "#/$defs/entities"},
+        "time_period": {"type": "string", "minLength": 1},
+        "visual_requirements": {"$ref": "#/$defs/visualRequirements"},
+        "importance": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

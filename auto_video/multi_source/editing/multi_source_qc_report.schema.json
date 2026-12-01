@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/multi_source_qc_report.schema.json",
+  "title": "Multi-Source QC Report 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "project_id", "timeline_fingerprint", "final_media_fingerprint", "source_usage", "routing_compliance", "identity", "duplicate_use", "timeline", "media", "gate_passed", "gate_failures", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "project_id": {"type": "string", "minLength": 1},
+    "timeline_fingerprint": {"$ref": "#/$defs/sha256"}, "final_media_fingerprint": {"$ref": "#/$defs/sha256"},
+    "source_usage": {"$ref": "#/$defs/sourceUsage"}, "routing_compliance": {"$ref": "#/$defs/routing"}, "identity": {"$ref": "#/$defs/identity"},
+    "duplicate_use": {"$ref": "#/$defs/duplicates"}, "timeline": {"$ref": "#/$defs/timeline"}, "media": {"$ref": "#/$defs/media"},
+    "gate_passed": {"type": "boolean"}, "gate_failures": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "countMap": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "numberMap": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+    "sourceUsage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["planned_source_ids", "actually_used_source_ids", "unique_source_count", "clip_count_by_source", "duration_by_source", "percentage_by_source"],
+      "properties": {
+        "planned_source_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "actually_used_source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "unique_source_count": {"type": "integer", "minimum": 0},
+        "clip_count_by_source": {"$ref": "#/$defs/countMap"}, "duration_by_source": {"$ref": "#/$defs/numberMap"},
+        "percentage_by_source": {"$ref": "#/$defs/numberMap"}
+      }
+    },
+    "routing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["exclusive_route_violation_count", "forbidden_source_violation_count", "missing_beat_assignment_count", "candidate_outside_route_count"],
+      "properties": {
+        "exclusive_route_violation_count": {"type": "integer", "minimum": 0}, "forbidden_source_violation_count": {"type": "integer", "minimum": 0},
+        "missing_beat_assignment_count": {"type": "integer", "minimum": 0}, "candidate_outside_route_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["qualified_shot_resolution_failure_count", "assignment_candidate_identity_mismatch_count", "timeline_source_path_mismatch_count", "source_interval_out_of_range_count"],
+      "properties": {
+        "qualified_shot_resolution_failure_count": {"type": "integer", "minimum": 0}, "assignment_candidate_identity_mismatch_count": {"type": "integer", "minimum": 0},
+        "timeline_source_path_mismatch_count": {"type": "integer", "minimum": 0}, "source_interval_out_of_range_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "duplicates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repeated_exact_source_interval_count", "overlapping_source_interval_count", "qualified_shot_reuse"],
+      "properties": {
+        "repeated_exact_source_interval_count": {"type": "integer", "minimum": 0}, "overlapping_source_interval_count": {"type": "integer", "minimum": 0},
+        "qualified_shot_reuse": {"$ref": "#/$defs/countMap"}
+      }
+    },
+    "timeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["total_duration", "gap_count", "overlap_count", "beat_count", "covered_beat_count", "assignment_coverage_missing_count", "source_transition_count"],
+      "properties": {
+        "total_duration": {"type": "number", "exclusiveMinimum": 0}, "gap_count": {"type": "integer", "minimum": 0},
+        "overlap_count": {"type": "integer", "minimum": 0}, "beat_count": {"type": "integer", "minimum": 1},
+        "covered_beat_count": {"type": "integer", "minimum": 0}, "assignment_coverage_missing_count": {"type": "integer", "minimum": 0},
+        "source_transition_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "media": {
+      "type": "object", "additionalProperties": false,
+      "required": ["narration_duration", "audio_video_duration_delta", "subtitle_cue_count", "subtitle_timing_error_count", "missing_audio_segment_count", "video_codec", "audio_codec", "decode_success", "subtitle_backend", "artifact_integrity", "source_audio_mapped"],
+      "properties": {
+        "narration_duration": {"type": "number", "exclusiveMinimum": 0}, "audio_video_duration_delta": {"type": "number", "minimum": 0},
+        "subtitle_cue_count": {"type": "integer", "minimum": 0}, "subtitle_timing_error_count": {"type": "integer", "minimum": 0},
+        "missing_audio_segment_count": {"type": "integer", "minimum": 0}, "video_codec": {"type": "string"}, "audio_codec": {"type": "string"},
+        "decode_success": {"type": "boolean"}, "subtitle_backend": {"enum": ["ass", "drawtext"]},
+        "artifact_integrity": {"type": "boolean"}, "source_audio_mapped": {"type": "boolean"},
+        "cadence_audit_applied": {"const": true},
+        "frame_timestamp_count": {"type": "integer", "minimum": 1},
+        "expected_frame_count": {"type": "integer", "minimum": 1},
+        "frame_count_delta": {"type": "integer", "minimum": 0},
+        "non_monotonic_frame_timestamp_count": {"type": "integer", "minimum": 0},
+        "cadence_interval_error_count": {"type": "integer", "minimum": 0},
+        "expected_frame_rate": {"type": "number", "exclusiveMinimum": 0},
+        "observed_frame_rate": {"type": "number", "minimum": 0},
+        "observed_frame_rate_delta": {"type": "number", "minimum": 0},
+        "minimum_frame_interval": {"type": "number", "minimum": 0},
+        "maximum_frame_interval": {"type": "number", "minimum": 0},
+        "duplicate_frame_count": {"type": "integer", "minimum": 0},
+        "duplicate_frame_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "freeze_event_count": {"type": "integer", "minimum": 0},
+        "freeze_seconds": {"type": "number", "minimum": 0},
+        "freeze_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "longest_freeze": {"type": "number", "minimum": 0},
+        "cadence_gate_passed": {"type": "boolean"},
+        "cadence_gate_failures": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "source_cadence_baseline_applied": {"const": true},
+        "source_cadence_baseline_complete": {"type": "boolean"},
+        "source_cadence_unknown_source_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "expected_cfr_duplicate_frame_count": {"type": "integer", "minimum": 0},
+        "expected_cfr_duplicate_frame_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "excess_duplicate_frame_count": {"type": "integer", "minimum": 0},
+        "excess_duplicate_frame_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "normalized_excess_duplicate_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {"required": ["cadence_audit_applied"]},
+              {"required": ["frame_timestamp_count"]},
+              {"required": ["expected_frame_count"]},
+              {"required": ["frame_count_delta"]},
+              {"required": ["non_monotonic_frame_timestamp_count"]},
+              {"required": ["cadence_interval_error_count"]},
+              {"required": ["expected_frame_rate"]},
+              {"required": ["observed_frame_rate"]},
+              {"required": ["observed_frame_rate_delta"]},
+              {"required": ["minimum_frame_interval"]},
+              {"required": ["maximum_frame_interval"]},
+              {"required": ["duplicate_frame_count"]},
+              {"required": ["duplicate_frame_ratio"]},
+              {"required": ["freeze_event_count"]},
+              {"required": ["freeze_seconds"]},
+              {"required": ["freeze_ratio"]},
+              {"required": ["longest_freeze"]},
+              {"required": ["cadence_gate_passed"]},
+              {"required": ["cadence_gate_failures"]}
+            ]
+          },
+          "then": {"required": ["cadence_audit_applied", "frame_timestamp_count", "expected_frame_count", "frame_count_delta", "non_monotonic_frame_timestamp_count", "cadence_interval_error_count", "expected_frame_rate", "observed_frame_rate", "observed_frame_rate_delta", "minimum_frame_interval", "maximum_frame_interval", "duplicate_frame_count", "duplicate_frame_ratio", "freeze_event_count", "freeze_seconds", "freeze_ratio", "longest_freeze", "cadence_gate_passed", "cadence_gate_failures"]}
+        },
+        {
+          "if": {
+            "anyOf": [
+              {"required": ["source_cadence_baseline_applied"]},
+              {"required": ["source_cadence_baseline_complete"]},
+              {"required": ["source_cadence_unknown_source_ids"]},
+              {"required": ["expected_cfr_duplicate_frame_count"]},
+              {"required": ["expected_cfr_duplicate_frame_ratio"]},
+              {"required": ["excess_duplicate_frame_count"]},
+              {"required": ["excess_duplicate_frame_ratio"]},
+              {"required": ["normalized_excess_duplicate_ratio"]}
+            ]
+          },
+          "then": {"required": ["cadence_audit_applied", "source_cadence_baseline_applied", "source_cadence_baseline_complete", "source_cadence_unknown_source_ids", "expected_cfr_duplicate_frame_count", "expected_cfr_duplicate_frame_ratio", "excess_duplicate_frame_count", "excess_duplicate_frame_ratio", "normalized_excess_duplicate_ratio"]}
+        }
+      ]
+    }
+  }
+}

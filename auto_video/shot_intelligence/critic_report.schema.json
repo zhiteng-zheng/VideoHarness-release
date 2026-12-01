@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/critic_report.schema.json",
+  "title": "Auto Video Timeline Critic Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timeline_id", "overall_score", "issues"],
+  "properties": {
+    "timeline_id": {"type": "string", "minLength": 1},
+    "overall_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "issues": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/issue"}
+    }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "clip_id",
+        "type",
+        "severity",
+        "evidence",
+        "suggested_action"
+      ],
+      "properties": {
+        "issue_id": {"type": "string", "minLength": 1},
+        "clip_id": {"type": "string", "minLength": 1},
+        "type": {
+          "enum": [
+            "semantic_mismatch",
+            "duration_shortfall",
+            "visual_repetition",
+            "missing_evidence",
+            "quality_issue"
+          ]
+        },
+        "severity": {"enum": ["low", "medium", "high"]},
+        "evidence": {"type": "string", "minLength": 1},
+        "suggested_action": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

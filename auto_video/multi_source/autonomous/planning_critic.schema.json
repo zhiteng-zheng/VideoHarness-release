@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/planning-critic-1.0.0.json",
+  "title": "Autonomous Planning Critic 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "request_fingerprint", "corpus_fingerprint", "story_plan_fingerprint", "beats_fingerprint", "routing_fingerprint", "attempt", "gate_passed", "issues", "metrics", "provider_mode", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "request_fingerprint": {"$ref": "#/$defs/sha256"},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "story_plan_fingerprint": {"$ref": "#/$defs/sha256"},
+    "beats_fingerprint": {"$ref": "#/$defs/sha256"},
+    "routing_fingerprint": {"$ref": "#/$defs/sha256"},
+    "attempt": {"type": "integer", "minimum": 1, "maximum": 3},
+    "gate_passed": {"type": "boolean"},
+    "issues": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "metrics": {"type": "object"},
+    "provider_mode": {"enum": ["production", "fixture"]},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/beat_source_routing.schema.json",
+  "title": "Beat Source Routing Plan 1.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "narrative_beats_fingerprint", "corpus_fingerprint", "routes", "fingerprint"],
+  "properties": {
+    "schema_version": {"enum": ["1.0.0", "1.1.0"]},
+    "project_id": {"$ref": "#/$defs/id"},
+    "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "fingerprint": {"$ref": "#/$defs/sha256"},
+    "source_cardinality_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group_id", "beat_ids", "minimum_distinct_source_count", "rationale"],
+        "properties": {
+          "group_id": {"$ref": "#/$defs/id"},
+          "beat_ids": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/id"}
+          },
+          "minimum_distinct_source_count": {
+            "type": "integer",
+            "minimum": 2,
+            "description": "Hard lower bound on the union of selected visual sources across the listed atomic child beats."
+          },
+          "rationale": {"type": "string"}
+        }
+      }
+    },
+    "routes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["beat_id", "routing_mode", "allowed_source_ids", "forbidden_source_ids", "rationale"],
+        "properties": {
+          "beat_id": {"$ref": "#/$defs/id"},
+          "routing_mode": {"enum": ["exclusive", "multi_source"]},
+          "allowed_source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/id"},
+            "description": "Hard visual retrieval domain. Transcript-only citation sources must not be added merely to support narration evidence_refs."
+          },
+          "forbidden_source_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+          "rationale": {"type": "string"},
+          "minimum_distinct_source_count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Hard lower bound on distinct selected visual sources. Absence is the legacy/default value 1."
+          }
+        },
+        "allOf": [
+          {"if": {"properties": {"routing_mode": {"const": "exclusive"}}}, "then": {"properties": {"allowed_source_ids": {"minItems": 1, "maxItems": 1}, "minimum_distinct_source_count": {"const": 1}}}},
+          {"if": {"properties": {"routing_mode": {"const": "multi_source"}}}, "then": {"properties": {"allowed_source_ids": {"minItems": 2}}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._@:-]*$", "not": {"pattern": "::"}},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

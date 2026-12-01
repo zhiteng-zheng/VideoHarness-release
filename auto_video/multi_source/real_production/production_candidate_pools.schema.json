@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/production_candidate_pools-1.0.0.json",
+  "title": "Production Multi-Source Candidate Pools 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "narrative_beats_fingerprint", "corpus_fingerprint", "routing_plan_fingerprint", "production_backend_fingerprint", "pools", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project_id": {"$ref": "#/$defs/id"},
+    "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "routing_plan_fingerprint": {"$ref": "#/$defs/sha256"},
+    "production_backend_fingerprint": {"$ref": "#/$defs/sha256"},
+    "pools": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pool"}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "score": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "nullableScore": {"oneOf": [{"$ref": "#/$defs/score"}, {"type": "null"}]},
+    "nullableRank": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "qualified_shot_id", "source_id", "shot_id", "source_start", "source_end", "shot_description", "score", "semantic_score", "narrative_fit", "vlm_evidence", "quality_score", "entity_consistency", "expected_entity", "observed_entity_evidence", "candidate_status", "production_gate_passed", "rejection_reasons", "source_catalog_fingerprint", "vlm_cache_identity", "per_source_rank", "global_rank", "support_mode", "selection_reason"],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^[^:]+::[^:]+$"},
+        "qualified_shot_id": {"type": "string", "pattern": "^[^:]+::[^:]+$"},
+        "source_id": {"$ref": "#/$defs/id"}, "shot_id": {"$ref": "#/$defs/id"},
+        "source_start": {"type": "number", "minimum": 0.0},
+        "source_end": {"type": "number", "exclusiveMinimum": 0.0},
+        "shot_description": {"type": "string"},
+        "score": {"$ref": "#/$defs/nullableScore"},
+        "semantic_score": {"$ref": "#/$defs/nullableScore"},
+        "narrative_fit": {"$ref": "#/$defs/nullableScore"},
+        "vlm_evidence": {"$ref": "#/$defs/nullableScore"},
+        "quality_score": {"$ref": "#/$defs/score"},
+        "entity_consistency": {"enum": ["match", "unknown", "mismatch"]},
+        "expected_entity": {"type": "string", "minLength": 1},
+        "observed_entity_evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "candidate_status": {"enum": ["accepted", "not_selected", "rejected"]},
+        "production_gate_passed": {"type": "boolean"},
+        "rejection_reasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "source_catalog_fingerprint": {"$ref": "#/$defs/sha256"},
+        "vlm_cache_identity": {"$ref": "#/$defs/sha256"},
+        "per_source_rank": {"$ref": "#/$defs/nullableRank"},
+        "global_rank": {"$ref": "#/$defs/nullableRank"},
+        "support_mode": {"type": "string", "minLength": 1},
+        "selection_reason": {"type": "string"}
+      }
+    },
+    "pool": {
+      "type": "object", "additionalProperties": false,
+      "required": ["beat_id", "route_fingerprint", "query_fingerprint", "requested_candidate_count", "accepted_candidate_count", "rejected_candidate_count", "searched_source_ids", "source_candidate_counts", "candidates", "insufficient_candidates", "fingerprint"],
+      "properties": {
+        "beat_id": {"$ref": "#/$defs/id"}, "route_fingerprint": {"$ref": "#/$defs/sha256"},
+        "query_fingerprint": {"$ref": "#/$defs/sha256"},
+        "requested_candidate_count": {"type": "integer", "minimum": 1},
+        "accepted_candidate_count": {"type": "integer", "minimum": 0},
+        "rejected_candidate_count": {"type": "integer", "minimum": 0},
+        "searched_source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "source_candidate_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "insufficient_candidates": {"type": "boolean"},
+        "fingerprint": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

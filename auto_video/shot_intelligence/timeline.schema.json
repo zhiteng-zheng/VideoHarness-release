@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/timeline.schema.json",
+  "title": "Auto Video Structured Timeline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timeline_id", "version", "duration", "tracks", "clips"],
+  "properties": {
+    "timeline_id": {"type": "string", "minLength": 1},
+    "version": {"enum": ["1.0.0", "1.1.0"]},
+    "duration": {"type": "number", "exclusiveMinimum": 0},
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["video", "audio", "subtitle"],
+      "properties": {
+        "video": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "audio": {"type": "array", "maxItems": 0},
+        "subtitle": {"type": "array", "maxItems": 0}
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/clip"}
+    },
+    "provenance": {"$ref": "#/$defs/provenance"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"version": {"const": "1.0.0"}}},
+      "then": {"not": {"required": ["provenance"]}}
+    },
+    {
+      "if": {"properties": {"version": {"const": "1.1.0"}}},
+      "then": {"required": ["provenance"]}
+    }
+  ],
+  "$defs": {
+    "nonNegativeSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id",
+        "beat_id",
+        "asset_id",
+        "source_type",
+        "source_path",
+        "source_in",
+        "source_out",
+        "timeline_start",
+        "timeline_end",
+        "role",
+        "reason"
+      ],
+      "properties": {
+        "clip_id": {"type": "string", "minLength": 1},
+        "beat_id": {"type": "string", "minLength": 1},
+        "asset_id": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["original", "broll"]},
+        "source_path": {"type": "string", "minLength": 1},
+        "source_in": {"$ref": "#/$defs/nonNegativeSeconds"},
+        "source_out": {"$ref": "#/$defs/nonNegativeSeconds"},
+        "timeline_start": {"$ref": "#/$defs/nonNegativeSeconds"},
+        "timeline_end": {"$ref": "#/$defs/nonNegativeSeconds"},
+        "role": {"enum": ["a_roll", "b_roll", "transition"]},
+        "reason": {"type": "string", "minLength": 1},
+        "audio_reference": {"$ref": "#/$defs/audioReference"}
+      }
+    },
+    "audioReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transcript_segment_id", "start", "end", "alignment_score"],
+      "properties": {
+        "transcript_segment_id": {"type": "string", "minLength": 1},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "exclusiveMinimum": 0},
+        "alignment_score": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_timeline_id", "parent_timeline_id", "iteration", "created_by",
+        "repair_plan_hash", "history"
+      ],
+      "properties": {
+        "root_timeline_id": {"type": "string", "minLength": 1},
+        "parent_timeline_id": {"type": "string", "minLength": 1},
+        "iteration": {"type": "integer", "minimum": 1},
+        "created_by": {"type": "string", "minLength": 1},
+        "repair_plan_hash": {"type": "string", "minLength": 1},
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/historyEntry"}
+        }
+      }
+    },
+    "historyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iteration", "input_timeline_id", "output_timeline_id",
+        "repair_plan_hash", "applied_repairs", "rejected_repairs"
+      ],
+      "properties": {
+        "iteration": {"type": "integer", "minimum": 1},
+        "input_timeline_id": {"type": "string", "minLength": 1},
+        "output_timeline_id": {"type": "string", "minLength": 1},
+        "repair_plan_hash": {"type": "string", "minLength": 1},
+        "applied_repairs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/repairApplied"}
+        },
+        "rejected_repairs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/repairRejected"}
+        }
+      }
+    },
+    "repairApplied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id", "action", "candidate_asset_id", "reason",
+        "previous_asset_id", "previous_source", "previous_source_in",
+        "previous_source_out", "candidate_source", "candidate_source_in",
+        "candidate_source_out", "candidate_license", "candidate_confidence",
+        "candidate_provenance"
+      ],
+      "properties": {
+        "clip_id": {"type": "string", "minLength": 1},
+        "action": {"type": "string", "minLength": 1},
+        "candidate_asset_id": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "previous_asset_id": {"type": "string", "minLength": 1},
+        "previous_source": {"type": "string", "minLength": 1},
+        "previous_source_in": {"type": "number", "minimum": 0},
+        "previous_source_out": {"type": "number", "exclusiveMinimum": 0},
+        "candidate_source": {"type": "string", "minLength": 1},
+        "candidate_source_in": {"type": "number", "minimum": 0},
+        "candidate_source_out": {"type": "number", "exclusiveMinimum": 0},
+        "candidate_license": {"type": "string", "minLength": 1},
+        "candidate_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "candidate_provenance": {"type": "string", "minLength": 1}
+      }
+    },
+    "repairRejected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip_id", "action", "candidate_asset_id", "reason"],
+      "properties": {
+        "clip_id": {"type": "string", "minLength": 1},
+        "action": {"type": "string", "minLength": 1},
+        "candidate_asset_id": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/transcript.schema.json",
+  "title": "Audio Intelligence Transcript",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "transcript_id", "source_video", "backend", "segments"],
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"const": "1.2.0"}}},
+      "then": {
+        "required": ["source_id"],
+        "properties": {
+          "segments": {
+            "items": {"required": ["source_id"]}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["segments"],
+        "properties": {"segments": {"maxItems": 0}}
+      },
+      "then": {
+        "required": ["source_id", "provenance"],
+        "properties": {
+          "schema_version": {"const": "1.2.0"},
+          "provenance": {
+            "required": ["speech_status", "visual_only_source"],
+            "properties": {
+              "speech_status": {
+                "enum": ["no_speech_detected", "audio_decode_failed"]
+              },
+              "visual_only_source": {"const": true}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {"segments": {"minItems": 1}}
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {"enum": ["1.0.0", "1.1.0", "1.2.0"]},
+    "transcript_id": {"type": "string", "minLength": 1},
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "source_video": {"type": "string", "minLength": 1},
+    "backend": {"type": "string", "minLength": 1},
+    "provenance": {"type": "object"},
+    "segments": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/segment"}
+    }
+  },
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segment_id", "start", "end", "text", "confidence"],
+      "properties": {
+        "segment_id": {"type": "string", "minLength": 1},
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "exclusiveMinimum": 0},
+        "text": {"type": "string", "minLength": 1},
+        "speaker": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

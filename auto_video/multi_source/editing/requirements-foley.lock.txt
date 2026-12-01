@@ -1,0 +1,46 @@
+# Python 3.10.21; NVIDIA CUDA wheel index cu126.
+# Stable Audio 3 is pinned to the exact official repository commit below.
+# Small-SFX model snapshot: ae12755283df9d62ca39a9b050a39a0b607b8c20.
+annotated-doc==0.0.5
+anyio==4.15.1
+certifi==2026.7.22
+cffi==2.1.1
+click==8.5.0
+colorama==0.4.6
+einops==0.8.2
+einops-exts==0.0.4
+exceptiongroup==1.3.1
+filelock==3.32.3
+fsspec==2026.7.0
+h11==0.16.0
+hf-xet==1.6.0
+httpcore==1.0.9
+httpx==0.28.1
+huggingface_hub==1.30.0
+idna==3.19
+Jinja2==3.1.6
+markdown-it-py==4.2.0
+MarkupSafe==3.0.3
+mdurl==0.1.2
+mpmath==1.3.0
+networkx==3.4.2
+numpy==2.2.6
+packaging==26.3
+pycparser==3.0
+Pygments==2.21.0
+PyYAML==6.0.3
+regex==2026.9.3
+rich==15.0.0
+safetensors==0.8.0
+shellingham==1.5.4
+soundfile==0.14.0
+socksio==1.0.0
+stable-audio-3 @ git+https://github.com/Stability-AI/stable-audio-3.git@779434a908193105335fd8d833418603625b2859
+sympy==1.14.0
+tokenizers==0.23.2
+torch==2.7.1+cu126
+torchaudio==2.7.1+cu126
+tqdm==4.70.0
+transformers==5.16.1
+typer==0.27.2
+typing_extensions==4.16.0

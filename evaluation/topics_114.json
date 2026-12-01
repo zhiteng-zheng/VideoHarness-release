@@ -1,0 +1,1028 @@
+[
+  {
+    "sample_id": "VH001",
+    "title": "五款具有代表性的Steam游戏",
+    "prompt": "制作一支约200秒的中文视频，介绍五款具有代表性且可在Steam游玩的游戏",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH002",
+    "title": "篮球运动中的战术动作分析",
+    "prompt": "制作一支约200秒的视频，内容是：篮球运动中的战术动作分析",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH003",
+    "title": "无人机起飞前检查",
+    "prompt": "生成一个大概200秒的视频，内容：Drone Pre-Flight Inspection",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH004",
+    "title": "自行车链条逐步更换",
+    "prompt": "生成一个大概200秒的视频，内容：Replacing a Bicycle Chain Step by Step",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH005",
+    "title": "2026世界杯足球战略战术分析",
+    "prompt": "提示词：生成一个大概200秒的视频，内容：2026世界杯足球战略战术分析",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH006",
+    "title": "不同游泳类别的动作分析",
+    "prompt": "生成一个大概200秒的视频，内容：不同游泳类别的动作分析",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH007",
+    "title": "传统能源和新能源的对比和选择",
+    "prompt": "提示词：生成一个大概200秒的视频，内容：传统能源和新能源的对比和选择",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH008",
+    "title": "发现别人溺水如何救助",
+    "prompt": "生成一个大概200秒的视频，内容：发现别人溺水如何救助",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH009",
+    "title": "火灾时该如何逃生",
+    "prompt": "生成一个大概200秒的视频，内容：火灾时该如何逃生",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH010",
+    "title": "电车和油车的对比和选择",
+    "prompt": "生成一个大概200秒的视频，内容：电车和油车的对比和选择",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH011",
+    "title": "羽毛球战术分析",
+    "prompt": "生成一个大概200秒的视频，内容：羽毛球战术分析",
+    "category_id": "T03",
+    "category_english": "Practical Tutorials and Sports Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH012",
+    "title": "介绍火箭发射原理",
+    "prompt": "生成一个大概200秒的视频，内容：介绍火箭发射原理",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH013",
+    "title": "给我三天时间，带你走进纽约",
+    "prompt": "生成一个大概200秒的视频，内容：给我三天时间，带你走进纽约",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5B",
+    "task_category": "视觉体验展示型"
+  },
+  {
+    "sample_id": "VH014",
+    "title": "电子垃圾收集、分拣、拆解、金属回收",
+    "prompt": "生成一个200秒左右的视频，内容：电子垃圾收集、分拣、拆解、金属回收",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH015",
+    "title": "高山如何支撑下游用水",
+    "prompt": "生成一个200秒左右的视频，内容：高山如何支撑下游用水",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH017",
+    "title": "五款热门单机游戏",
+    "prompt": "生成一个200秒左右的视频，内容：介绍5款热门单机游戏",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH018",
+    "title": "五款竞技游戏",
+    "prompt": "生成一个200秒左右的视频，内容：介绍五款竞技游戏",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH019",
+    "title": "介绍世界范围内6家医药巨头",
+    "prompt": "生成一个200秒左右的视频，内容：介绍世界范围内6家医药巨头",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH020",
+    "title": "介绍世界范围内的6家房地产开发商",
+    "prompt": "生成一个200秒左右的视频，内容：介绍世界范围内的6家房地产开发商",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH021",
+    "title": "全球五大旅游胜地",
+    "prompt": "生成一个200秒左右的视频，内容：全球5大旅游胜地",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH022",
+    "title": "日本五大旅游城市",
+    "prompt": "生成一个200秒左右的视频，内容：日本五大旅游城市",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH023",
+    "title": "给我三天，带你走进湾区",
+    "prompt": "生成一个200秒左右的视频，内容：给我三天，带你走进湾区",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5B",
+    "task_category": "视觉体验展示型"
+  },
+  {
+    "sample_id": "VH024",
+    "title": "美国五大旅游胜地",
+    "prompt": "生成一个200秒左右的视频，内容：美国五大旅游胜地",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH025",
+    "title": "中国不可错过的五种美食",
+    "prompt": "生成一个200秒左右的视频，内容：中国不可错过的5种美食",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH026",
+    "title": "中年人必读的5本书",
+    "prompt": "生成一个200秒左右的视频，内容：中年人必读的5本书",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH027",
+    "title": "人生必看的五部电影",
+    "prompt": "生成一个200秒左右的视频，内容：人生必看的5部电影",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH028",
+    "title": "人生必看的五部科幻片",
+    "prompt": "生成一个200秒左右的视频，内容：人生必看的5部科幻片",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH029",
+    "title": "介绍人均GDP最高的5个国家",
+    "prompt": "生成一个200秒左右的视频，内容：介绍人均GDP最高的5个国家",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH030",
+    "title": "南美不可错过的五种美食",
+    "prompt": "生成一个200秒左右的视频，内容：南美不可错过的5种美食",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH031",
+    "title": "学生必读的五本小说",
+    "prompt": "生成一个200秒左右的视频，内容：学生必读的五本小说",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH032",
+    "title": "年轻人最喜欢的五种娱乐方式",
+    "prompt": "生成一个200秒左右的视频，内容：年轻人最喜欢的五种娱乐方式",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH033",
+    "title": "最受欢迎的五大体育运动",
+    "prompt": "生成一个200秒左右的视频，内容：最受欢迎的五大体育运动",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH034",
+    "title": "青年必读的5本书",
+    "prompt": "生成一个200秒左右的视频，内容：青年必读的5本书",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH035",
+    "title": "20世纪侦探电影的发展历程",
+    "prompt": "生成一个200秒左右的视频，内容：20世纪侦探电影的发展历程",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH036",
+    "title": "20世纪推理小说精选",
+    "prompt": "生成一个200秒左右的视频，内容：20世纪推理小说精选",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH037",
+    "title": "不同人种的体型对比",
+    "prompt": "生成一个200秒左右的视频，内容：不同人种的体型对比",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH038",
+    "title": "亚洲不同地区气候对比",
+    "prompt": "生成一个200秒左右的视频，内容：亚洲不同地区气候对比",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH039",
+    "title": "介绍世界三大宗教",
+    "prompt": "生成一个200秒左右的视频，内容：介绍世界三大宗教",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH040",
+    "title": "全球最有影响力的5家媒体",
+    "prompt": "生成一个200秒左右的视频，内容：全球最有影响力的5家媒体",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH041",
+    "title": "冬季出行衣物指南",
+    "prompt": "生成一个200秒左右的视频，内容：冬季出行衣物指南",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH042",
+    "title": "日本不同地区气候对比",
+    "prompt": "生成一个200秒左右的视频，内容：日本不同地区气候对比",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH043",
+    "title": "春夏秋冬出行指南",
+    "prompt": "生成一个200秒左右的视频，内容：春夏秋冬出行指南",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH044",
+    "title": "春季出行衣物指南",
+    "prompt": "生成一个200秒左右的视频，内容：春季出行衣物指南",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH045",
+    "title": "秋季出行衣物搭配指南",
+    "prompt": "生成一个200秒左右的视频，内容：秋季出行衣物搭配指南",
+    "category_id": "T01",
+    "category_english": "Travel, Food, and Lifestyle Guides",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH046",
+    "title": "近代以来爱情电影 Top 5",
+    "prompt": "生成一个200秒左右的视频，内容：近代以来爱情电影top5",
+    "category_id": "T02",
+    "category_english": "Recommendations and Thematic Roundups",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH047",
+    "title": "不同时代的交通工具对比",
+    "prompt": "生成一个200秒左右的视频，内容：不同时代的交通工具对比",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH048",
+    "title": "不同种类游戏的对比",
+    "prompt": "生成一个200秒左右的视频，内容：不同种类游戏的对比",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH052",
+    "title": "一本书从作者到读者",
+    "prompt": "生成一个200秒左右的视频，内容：一本书从作者到读者",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH053",
+    "title": "世界自然风光混剪",
+    "prompt": "生成一个200秒左右的视频，内容：世界自然风光混剪",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5C",
+    "task_category": "混剪／高光集锦型"
+  },
+  {
+    "sample_id": "VH054",
+    "title": "全球出版社影响世界的不同方式",
+    "prompt": "生成一个200秒左右的视频，内容：全球出版社影响世界的不同方式",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH055",
+    "title": "咖啡从农场到杯中",
+    "prompt": "生成一个200秒左右的视频，内容：咖啡从农场到杯中",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH056",
+    "title": "日本美食视觉之旅",
+    "prompt": "生成一个200秒左右的视频，内容：日本美食视觉之旅",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5B",
+    "task_category": "视觉体验展示型"
+  },
+  {
+    "sample_id": "VH058",
+    "title": "科研论文从研究到发表",
+    "prompt": "生成一个200秒左右的视频，内容：科研论文从研究到发表",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH059",
+    "title": "芯片制造全过程",
+    "prompt": "生成一个200秒左右的视频，内容：芯片制造全过程",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH061",
+    "title": "世界主要新闻机构如何形成不同类型的影响力",
+    "prompt": "生成一个200秒左右的视频，内容：世界主要新闻机构如何形成不同类型的影响力",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH062",
+    "title": "互联网如何从科研网络变成大众基础设施",
+    "prompt": "生成一个200秒左右的视频，内容：互联网如何从科研网络变成大众基础设施",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH063",
+    "title": "五个全球港口在贸易网络中的不同功能",
+    "prompt": "生成一个200秒左右的视频，内容：五个全球港口在贸易网络中的不同功能",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH064",
+    "title": "五大航天机构各自承担什么角色",
+    "prompt": "生成一个200秒左右的视频，内容：五大航天机构各自承担什么角色",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH065",
+    "title": "五种公共交通系统背后的设计理念",
+    "prompt": "生成一个200秒左右的视频，内容：五种公共交通系统背后的设计理念",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH066",
+    "title": "五种发电方式在电网中的不同作用",
+    "prompt": "生成一个200秒左右的视频，内容：五种发电方式在电网中的不同作用",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH067",
+    "title": "保险如何分散风险",
+    "prompt": "生成一个200秒左右的视频，内容：保险如何分散风险",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH068",
+    "title": "全球供应链为什么会出现瓶颈",
+    "prompt": "生成一个200秒左右的视频，内容：全球供应链为什么会出现瓶颈",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH069",
+    "title": "印刷术如何改变知识传播",
+    "prompt": "生成一个200秒左右的视频，内容：印刷术如何改变知识传播",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH070",
+    "title": "国际支付如何在不同机构之间完成",
+    "prompt": "生成一个200秒左右的视频，内容：国际支付如何在不同机构之间完成",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH071",
+    "title": "图书馆如何保存和组织知识",
+    "prompt": "生成一个200秒左右的视频，内容：图书馆如何保存和组织知识",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH072",
+    "title": "推荐算法如何影响用户看到的内容",
+    "prompt": "生成一个200秒左右的视频，内容：推荐算法如何影响用户看到的内容",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH073",
+    "title": "新闻业如何从报纸走向算法分发",
+    "prompt": "生成一个200秒左右的视频，内容：新闻业如何从报纸走向算法分发",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH074",
+    "title": "日本漫画如何从杂志连载走向全球产业",
+    "prompt": "生成一个200秒左右的视频，内容：日本漫画如何从杂志连载走向全球产业",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH075",
+    "title": "城市雨夜的霓虹与车流",
+    "prompt": "生成一个200秒左右的视频，内容：城市雨夜的霓虹与车流",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5B",
+    "task_category": "视觉体验展示型"
+  },
+  {
+    "sample_id": "VH076",
+    "title": "滑板精彩动作集锦",
+    "prompt": "生成一个200秒左右的视频，内容：滑板精彩动作集锦",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5C",
+    "task_category": "混剪／高光集锦型"
+  },
+  {
+    "sample_id": "VH077",
+    "title": "舞台演出高光集锦",
+    "prompt": "生成一个200秒左右的视频，内容：舞台演出高光集锦",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5C",
+    "task_category": "混剪／高光集锦型"
+  },
+  {
+    "sample_id": "VH078",
+    "title": "野生动物精彩瞬间",
+    "prompt": "生成一个200秒左右的视频，内容：野生动物精彩瞬间",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5C",
+    "task_category": "混剪／高光集锦型"
+  },
+  {
+    "sample_id": "VH079",
+    "title": "时装秀T台精彩瞬间",
+    "prompt": "生成一个200秒左右的视频，内容：时装秀T台精彩瞬间",
+    "category_id": "T10",
+    "category_english": "Visual Experiences and Highlight Montages",
+    "task_category_id": "G5C",
+    "task_category": "混剪／高光集锦型"
+  },
+  {
+    "sample_id": "VH080",
+    "title": "2026年巴西大选前夜：这场选举为什么影响世界",
+    "prompt": "2026年巴西大选前夜：这场选举为什么影响世界",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH081",
+    "title": "2026年欧洲创纪录高温：10月最新报告揭示了什么",
+    "prompt": "2026年欧洲创纪录高温：10月最新报告揭示了什么",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH082",
+    "title": "本周十大新闻",
+    "prompt": "本周十大新闻",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G5A",
+    "task_category": "推荐盘点型"
+  },
+  {
+    "sample_id": "VH083",
+    "title": "2026年北极海冰最低值：最新观测揭示了什么",
+    "prompt": "2026年北极海冰最低值：最新观测揭示了什么",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH084",
+    "title": "2026年白宫AI安全协议：科技公司自律能解决什么",
+    "prompt": "2026年白宫AI安全协议：科技公司自律能解决什么",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH085",
+    "title": "2026年美军撤出伊拉克：12年反恐任务结束意味着什么",
+    "prompt": "2026年美军撤出伊拉克：12年反恐任务结束意味着什么",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH086",
+    "title": "2026年西班牙住房危机：大规模抗议背后的租房困境",
+    "prompt": "2026年西班牙住房危机：大规模抗议背后的租房困境",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH087",
+    "title": "2026年霍尔木兹海峡僵局：为什么一条海峡牵动全球能源",
+    "prompt": "2026年霍尔木兹海峡僵局：为什么一条海峡牵动全球能源",
+    "category_id": "T09",
+    "category_english": "News and Current Affairs",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH088",
+    "title": "AI为什么让数据中心的电力问题变得突出？",
+    "prompt": "做一部大众向解释短片：AI为什么让数据中心的电力问题变得突出？结合近期行业用电报告和实际数据中心建设案例，说明服务器、冷却和电网分别面临什么压力。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH089",
+    "title": "SpaceX怎样把火箭回收变成日常操作？",
+    "prompt": "做一部大众向解释短片：SpaceX怎样把火箭回收变成日常操作？以Falcon 9的真实回收与复飞记录为线索，解释着陆、检查和再发射，区分可以证实的变化与未经证实的成本说法。",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH090",
+    "title": "Zara怎样把新款快速送进门店？",
+    "prompt": "做一部大众向解释短片：Zara怎样把新款快速送进门店？结合公开的设计、生产、仓储和物流流程，说明快时尚如何缩短周转时间，以及速度和库存之间的取舍。",
+    "category_id": "T05",
+    "category_english": "Process Explanations and Service Workflows",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH091",
+    "title": "丰田为什么长期押注混动汽车？",
+    "prompt": "做一部大众向解释短片：丰田为什么长期押注混动汽车？结合普锐斯的发展和近年的市场销售情况，比较混动与纯电在使用场景、充电条件和成本上的实际取舍。",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH092",
+    "title": "人类为什么又要重返月球？",
+    "prompt": "做一部大众向解释短片：人类为什么又要重返月球？以NASA的Artemis任务为主线，对比阿波罗时代的目标，说明科学探索、技术验证和长期活动的区别，并交代截至制作时已完成与仍计划中的任务。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH093",
+    "title": "先进芯片为什么绕不开ASML？",
+    "prompt": "做一部大众向解释短片：先进芯片为什么绕不开ASML？结合这家公司的发展和EUV设备的实际制造流程，讲清光刻机难在哪里、为什么供应商很少，不深入冷门零件参数。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH094",
+    "title": "咖啡价格为什么会突然上涨？",
+    "prompt": "做一部大众向解释短片：咖啡价格为什么会突然上涨？结合近几年巴西、越南的种植和国际咖啡价格变化，串起天气、收成、运输与零售定价，避免用单一原因解释一切。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH095",
+    "title": "太阳能板为什么越来越便宜？",
+    "prompt": "做一部大众向解释短片：太阳能板为什么越来越便宜？结合2010年以来的行业成本变化，讲清硅料、自动化生产、规模化和技术进步各起什么作用。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH096",
+    "title": "巴拿马运河为什么会因缺水而堵船？",
+    "prompt": "做一部大众向解释短片：巴拿马运河为什么会因缺水而堵船？围绕2023至2024年干旱，讲清船闸用水、通航限制和对全球贸易的实际影响。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH097",
+    "title": "方便面怎样从一项发明变成全球食品？",
+    "prompt": "做一部大众向解释短片：方便面怎样从一项发明变成全球食品？结合日清的发展史、现代工厂流程和不同市场的消费情况，说明面饼如何量产、保存并形成不同口味。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH098",
+    "title": "日本怎样让建筑在地震中少受损？",
+    "prompt": "做一部大众向解释短片：日本怎样让建筑在地震中少受损？结合1995年神户地震、2011年地震和真实抗震建筑案例，讲清建筑规范、隔震与预警分别能做什么，避免把抗震说成绝对安全。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH099",
+    "title": "洛杉矶山火为什么会烧进城市？",
+    "prompt": "做一部大众向解释短片：洛杉矶山火为什么会烧进城市？以2025年火灾为例，结合已公开的调查和气象资料，讲清强风、干燥植被和城市布局怎样共同放大风险，区分确认事实与尚有争议的原因。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH100",
+    "title": "海上风机为什么越造越大？",
+    "prompt": "做一部大众向解释短片：海上风机为什么越造越大？结合近几年实际投运的风电项目，解释发电收益、运输安装和维护成本之间的取舍。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH101",
+    "title": "苏伊士运河为什么能牵动全球物价？",
+    "prompt": "做一部大众向解释短片：苏伊士运河为什么能牵动全球物价？以2021年长赐号堵塞和之后的红海绕行为例，解释航线、运费和交货时间怎样影响普通商品。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH102",
+    "title": "荷兰怎样让低洼地区免于被海水淹没？",
+    "prompt": "做一部大众向解释短片：荷兰怎样让低洼地区免于被海水淹没？从1953年洪灾讲到三角洲工程和给河流留空间的项目，用实际工程说明堤坝之外的防洪思路。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH103",
+    "title": "超市里的香蕉为什么长得这么相似？",
+    "prompt": "做一部大众向解释短片：超市里的香蕉为什么长得这么相似？结合卡文迪什香蕉的种植与出口，解释品种标准化带来的便利，以及香蕉枯萎病如何暴露单一品种的风险。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH104",
+    "title": "迪拜怎样成为国际航空枢纽？",
+    "prompt": "做一部大众向解释短片：迪拜怎样成为国际航空枢纽？结合阿联酋航空与迪拜机场的发展，解释中转网络、地理位置、机场建设和旅游如何互相促进。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH105",
+    "title": "锂价为什么会大起大落？",
+    "prompt": "做一部大众向解释短片：锂价为什么会大起大落？以2021年以来的市场变化为例，串起锂矿、盐湖、电池工厂和电动车需求，解释扩产与价格周期。",
+    "category_id": "T07",
+    "category_english": "Economic Mechanisms and Industry Cases",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH106",
+    "title": "集装箱怎样改变了世界贸易？",
+    "prompt": "做一部大众向解释短片：集装箱怎样改变了世界贸易？从20世纪50年代的集装箱运输讲到现代港口，结合装卸方式的真实变化，解释标准化为什么比箱子本身更重要。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH107",
+    "title": "高铁为什么有的国家修得起来，有的修不起来？",
+    "prompt": "做一部大众向解释短片：高铁为什么有的国家修得起来，有的修不起来？用中国、日本和法国已经运营的线路作比较，讲清客流、城市布局、建设投入和运营条件。",
+    "category_id": "T04",
+    "category_english": "Comparisons, Choices, and Role Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH108",
+    "title": "Taylor Swift为什么要重新录制自己的专辑？",
+    "prompt": "做一部大众向解释短片：Taylor Swift为什么要重新录制自己的专辑？以公开的母带归属变化、Taylor’s Version发行和2025年购回母带的声明为线索，讲清录音母带与歌曲创作版权的区别，以及重录对歌手和听众各意味着什么，不猜测未公开的交易价格。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH109",
+    "title": "《侏罗纪公园》怎样让恐龙看起来像真的？",
+    "prompt": "做一部大众向解释短片：《侏罗纪公园》怎样让恐龙看起来像真的？围绕1993年电影的公开制作资料和幕后纪录片，比较机械模型与电脑特效各负责什么、怎样配合真人拍摄，纠正所有恐龙都由电脑生成的误解，不深入冷门软件参数。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH110",
+    "title": "《蒙娜丽莎》为什么如此有名？",
+    "prompt": "做一部大众向解释短片：《蒙娜丽莎》为什么如此有名？结合卢浮宫的作品介绍和公开的1911年失窃史料，比较画作自身的绘画特点与后来的传播事件怎样共同塑造名气，不把未经证实的微笑传说当成史实。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH111",
+    "title": "《龙珠》为什么能流行几十年？",
+    "prompt": "做一部大众向解释短片：《龙珠》为什么能流行几十年？结合东映等公开的作品发展记录，以原版电视动画、《龙珠Z》和《龙珠大魔》为主线，解释角色成长、战斗叙事与跨代传播，准确区分作品版本和推出时间，不编造未经证实的销量或创作者引语。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH112",
+    "title": "不粘锅为什么不粘，陶瓷涂层又有什么不同？",
+    "prompt": "做一部大众向解释短片：不粘锅为什么不粘，陶瓷涂层又有什么不同？以常见PTFE涂层和陶瓷涂层锅具为例，结合公开材料说明和监管资料解释表面性质、涂层差异及温度和磨损的局限，准确区分PTFE与PFOA，不猜测具体品牌配方，不把化学名词直接等同于日常使用必然有害。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH113",
+    "title": "世界杯里的VAR到底在做什么？",
+    "prompt": "做一部大众向解释短片：世界杯里的VAR到底在做什么？以2018年以来世界杯的公开判罚案例和FIFA、IFAB规则说明为线索，讲清VAR何时介入、谁作最后决定，区分视频助理裁判、门线技术和半自动越位，不把争议解读写成裁判已认定的事实。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G1",
+    "task_category": "全过程型"
+  },
+  {
+    "sample_id": "VH114",
+    "title": "圣诞节的宗教传统和今天的庆祝方式有什么不同？",
+    "prompt": "做一部大众向解释短片：圣诞节的宗教传统和今天的庆祝方式有什么不同？围绕耶稣诞生叙事、教堂庆祝、圣诞树和圣诞老人这些常见元素，结合公开的宗教机构说明与历史记录，区分信仰传统和后来的世俗习俗，对日期和起源存在争论的部分保持归因，不评价信仰真伪。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH115",
+    "title": "微波炉为什么会把食物热得有冷有热？",
+    "prompt": "做一部大众向解释短片：微波炉为什么会把食物热得有冷有热？结合公开的食品加热实验和FDA安全说明，以水、米饭和剩菜等常见场景解释微波、食物含水量、穿透与冷点，比较转盘能解决什么和不能解决什么，不用未经证实的数字或复杂冷门参数。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH116",
+    "title": "春节怎样从家庭团聚走向世界各地？",
+    "prompt": "做一部大众向解释短片：春节怎样从家庭团聚走向世界各地？以常见的家宴、舞狮和灯会，以及纽约、伦敦公开春节庆祝活动为例，结合文化机构对年俗的介绍，讲清传统习俗与各地庆祝方式的联系和差异，不编造所有习俗的唯一历史起源。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G3",
+    "task_category": "历史演变型"
+  },
+  {
+    "sample_id": "VH117",
+    "title": "泰坦尼克号沉没，哪些是史实，哪些是电影？",
+    "prompt": "做一部大众向解释短片：泰坦尼克号沉没，哪些是史实，哪些是电影？以1912年调查记录、博物馆介绍和1997年电影的公开制作资料为线索，讲清撞击、撤离和救生艇的事实，再区分电影人物与已证实的历史人物，不要求还原没有真实影像留存的具体个人动作。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH118",
+    "title": "疫苗为什么能消灭天花，却不能消灭所有传染病？",
+    "prompt": "做一部大众向解释短片：疫苗为什么能消灭天花，却不能消灭所有传染病？以WHO公布的天花根除历史和脊髓灰质炎防治资料为实际比较，解释疫苗、传播途径和实施条件分别起什么作用，区分控制传播、消除某地区疾病和全球根除，不提供个人医疗建议。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G2",
+    "task_category": "角色比较型"
+  },
+  {
+    "sample_id": "VH119",
+    "title": "经典电影海报为什么让人一眼记住？",
+    "prompt": "做一部大众向解释短片：经典电影海报为什么让人一眼记住？以《大白鲨》和《侏罗纪公园》的经典海报为例，结合公开的设计者访谈和发行宣传记录，解释构图、视觉符号和悬念如何服务于电影，不把观众解读冒充设计者的原意。",
+    "category_id": "T08",
+    "category_english": "Historical Evolution and Cultural Interpretation",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  },
+  {
+    "sample_id": "VH120",
+    "title": "超级马里奥怎样让玩家边玩边学？",
+    "prompt": "做一部大众向解释短片：超级马里奥怎样让玩家边玩边学？以1985年《超级马里奥兄弟》的开场设计和《超级马里奥兄弟：惊奇》的公开开发访谈为例，比较敌人布局、奖励与失败反馈怎样教玩家操作，区分设计者明确说明的意图与后人的分析，不讲冷门隐藏关卡。",
+    "category_id": "T06",
+    "category_english": "Science Explanations and Technical Analysis",
+    "task_category_id": "G4",
+    "task_category": "机制解释型"
+  }
+]

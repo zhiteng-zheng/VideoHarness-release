@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/beat_candidate_pools.schema.json",
+  "title": "Beat Candidate Pool Set 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "projection_version", "project_id", "narrative_beats_fingerprint", "corpus_fingerprint", "routing_plan_fingerprint", "retrieval_config_fingerprint", "pools", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "projection_version": {"const": "1.0.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "routing_plan_fingerprint": {"$ref": "#/$defs/sha256"},
+    "retrieval_config_fingerprint": {"$ref": "#/$defs/sha256"},
+    "fingerprint": {"$ref": "#/$defs/sha256"},
+    "pools": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pool"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pool": {
+      "type": "object", "additionalProperties": false,
+      "required": ["beat_id", "route_fingerprint", "query_fingerprint", "retrieval_result_fingerprint", "requested_candidate_count", "returned_candidate_count", "searched_source_ids", "source_candidate_counts", "candidates", "fingerprint"],
+      "properties": {
+        "beat_id": {"type": "string", "minLength": 1},
+        "route_fingerprint": {"$ref": "#/$defs/sha256"},
+        "query_fingerprint": {"$ref": "#/$defs/sha256"},
+        "retrieval_result_fingerprint": {"$ref": "#/$defs/sha256"},
+        "requested_candidate_count": {"type": "integer", "minimum": 1},
+        "returned_candidate_count": {"type": "integer", "minimum": 0},
+        "searched_source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "source_candidate_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "fingerprint": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "qualified_shot_id", "source_id", "shot_id", "source_start", "source_end", "score", "semantic_score", "rank", "per_source_rank", "retrieval_method", "source_catalog_fingerprint", "query_fingerprint"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1}, "qualified_shot_id": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string", "minLength": 1}, "shot_id": {"type": "string", "minLength": 1},
+        "source_start": {"type": "number", "minimum": 0}, "source_end": {"type": "number", "exclusiveMinimum": 0},
+        "score": {"type": "number", "minimum": -1, "maximum": 1}, "semantic_score": {"type": "number", "minimum": -1, "maximum": 1},
+        "rank": {"type": "integer", "minimum": 1}, "per_source_rank": {"type": "integer", "minimum": 1},
+        "retrieval_method": {"type": "string", "minLength": 1}, "source_catalog_fingerprint": {"$ref": "#/$defs/sha256"},
+        "query_fingerprint": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

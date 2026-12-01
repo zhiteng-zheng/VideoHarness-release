@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/pipeline/pipeline_state.schema.json",
+  "title": "Phase 5A Pipeline State",
+  "type": "object",
+  "required": ["schema_version", "pipeline_id", "source_video", "source_sha256", "config_fingerprint", "status", "stages"],
+  "properties": {
+    "schema_version": {"const": "2.2.0"},
+    "pipeline_id": {"type": "string", "pattern": "^pipeline_[0-9a-f]{16}$"},
+    "source_video": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "config_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "status": {"enum": ["running", "completed", "failed", "blocked", "stopped"]},
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "input_fingerprint", "outputs", "validation"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pending", "running", "completed", "failed", "skipped"]},
+          "input_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "outputs": {"type": "array", "items": {"type": "string"}},
+          "validation": {"type": ["object", "null"]},
+          "error": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

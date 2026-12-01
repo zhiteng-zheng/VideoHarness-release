@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/edit_sequence.schema.json",
+  "title": "Edit Sequence",
+  "type": "object",
+  "required": ["schema_version", "source_alignment_plan", "planner", "sequence"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "source_alignment_plan": {"type": "string"},
+    "planner": {"type": "object"},
+    "sequence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["beat_id", "selected_shot", "order", "selection_reason"],
+        "properties": {
+          "beat_id": {"type": "string", "minLength": 1},
+          "selected_shot": {"type": "string", "minLength": 1},
+          "order": {"type": "integer", "minimum": 1},
+          "selection_reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

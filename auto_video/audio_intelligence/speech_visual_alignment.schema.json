@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/speech_visual_alignment.schema.json",
+  "title": "Speech Visual Alignment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "alignment_id", "transcript_id", "timeline_id",
+    "alignments", "metrics", "orphan_speech_segments",
+    "omitted_source_speech_segments", "orphan_visual_clips", "metric_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "alignment_id": {"type": "string", "minLength": 1},
+    "transcript_id": {"type": "string", "minLength": 1},
+    "timeline_id": {"type": "string", "minLength": 1},
+    "alignments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/alignment"}},
+    "metrics": {"$ref": "#/$defs/metrics"},
+    "orphan_speech_segments": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "omitted_source_speech_segments": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "orphan_visual_clips": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "metric_policy": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "$defs": {
+    "score": {"type": "number", "minimum": 0, "maximum": 1},
+    "nullableString": {"type": ["string", "null"]},
+    "alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transcript_segment_id", "start", "end", "text", "beat_id", "clip_id",
+        "asset_id", "speech_semantic_score", "visual_grounding_score",
+        "temporal_overlap", "alignment_score", "is_orphan"
+      ],
+      "properties": {
+        "transcript_segment_id": {"type": "string", "minLength": 1},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "exclusiveMinimum": 0},
+        "text": {"type": "string", "minLength": 1},
+        "beat_id": {"$ref": "#/$defs/nullableString"},
+        "clip_id": {"$ref": "#/$defs/nullableString"},
+        "asset_id": {"$ref": "#/$defs/nullableString"},
+        "speech_semantic_score": {"$ref": "#/$defs/score"},
+        "visual_grounding_score": {"$ref": "#/$defs/score"},
+        "temporal_overlap": {"$ref": "#/$defs/score"},
+        "alignment_score": {"$ref": "#/$defs/score"},
+        "is_orphan": {"type": "boolean"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transcript_coverage", "source_transcript_retention", "beat_speech_coverage",
+        "speech_shot_overlap", "semantic_alignment_score", "visual_grounding_score",
+        "selected_speech_segment_count", "omitted_source_speech_segment_count",
+        "orphan_speech_segment_count", "orphan_visual_clip_count"
+      ],
+      "properties": {
+        "transcript_coverage": {"$ref": "#/$defs/score"},
+        "source_transcript_retention": {"$ref": "#/$defs/score"},
+        "beat_speech_coverage": {"$ref": "#/$defs/score"},
+        "speech_shot_overlap": {"$ref": "#/$defs/score"},
+        "semantic_alignment_score": {"$ref": "#/$defs/score"},
+        "visual_grounding_score": {"$ref": "#/$defs/score"},
+        "selected_speech_segment_count": {"type": "integer", "minimum": 0},
+        "omitted_source_speech_segment_count": {"type": "integer", "minimum": 0},
+        "orphan_speech_segment_count": {"type": "integer", "minimum": 0},
+        "orphan_visual_clip_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

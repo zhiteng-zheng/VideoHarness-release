@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/repair_plan.schema.json",
+  "title": "Auto Video Timeline Repair Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repairs"],
+  "properties": {
+    "repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clip_id", "action", "candidate_asset", "reason"],
+        "properties": {
+          "clip_id": {"type": "string", "minLength": 1},
+          "action": {"enum": ["replace", "extend", "shorten", "remove", "keep"]},
+          "candidate_asset": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1},
+          "target_duration": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"action": {"enum": ["replace", "extend"]}}},
+            "then": {"properties": {"candidate_asset": {"minLength": 1}}}
+          },
+          {
+            "if": {"properties": {"action": {"enum": ["shorten", "remove", "keep"]}}},
+            "then": {"properties": {"candidate_asset": {"maxLength": 0}}}
+          },
+          {
+            "if": {"properties": {"action": {"const": "shorten"}}},
+            "then": {"required": ["target_duration"]},
+            "else": {"not": {"required": ["target_duration"]}}
+          }
+        ]
+      }
+    }
+  }
+}

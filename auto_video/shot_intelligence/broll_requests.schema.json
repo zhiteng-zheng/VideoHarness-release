@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/broll_requests.schema.json",
+  "title": "B-roll Requests",
+  "type": "object",
+  "required": ["schema_version", "source_edit_decisions", "detector", "requests"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "source_edit_decisions": {"type": "string"},
+    "detector": {"type": "object"},
+    "requests": {"type": "array", "items": {"$ref": "#/$defs/request"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "required_entities",
+        "time_period",
+        "location",
+        "duration_needed",
+        "negative_constraints"
+      ],
+      "properties": {
+        "required_entities": {"$ref": "#/$defs/stringArray"},
+        "time_period": {"type": "string", "minLength": 1},
+        "location": {"type": "string", "minLength": 1},
+        "duration_needed": {"type": "number", "minimum": 0},
+        "negative_constraints": {"$ref": "#/$defs/stringArray"}
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "beat_id",
+        "current_shot_id",
+        "visual_need",
+        "reason",
+        "constraints"
+      ],
+      "properties": {
+        "request_id": {"type": "string", "minLength": 1},
+        "beat_id": {"type": "string", "minLength": 1},
+        "current_shot_id": {"type": "string", "minLength": 1},
+        "visual_need": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "constraints": {"$ref": "#/$defs/constraints"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

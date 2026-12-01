@@ -1,0 +1,251 @@
+{
+  "component_ablation_sample_ids": [
+    "VH002",
+    "VH010",
+    "VH017",
+    "VH019",
+    "VH021",
+    "VH022",
+    "VH025",
+    "VH029",
+    "VH030",
+    "VH038",
+    "VH041",
+    "VH043",
+    "VH045",
+    "VH052",
+    "VH053",
+    "VH054",
+    "VH058",
+    "VH063",
+    "VH068",
+    "VH071",
+    "VH074",
+    "VH075",
+    "VH076",
+    "VH084",
+    "VH085",
+    "VH087",
+    "VH089",
+    "VH091",
+    "VH093",
+    "VH097",
+    "VH098",
+    "VH100",
+    "VH103",
+    "VH104",
+    "VH105",
+    "VH107",
+    "VH108",
+    "VH109",
+    "VH113",
+    "VH114"
+  ],
+  "component_ablations": [
+    "global_assignment",
+    "visual_verification",
+    "gap_aware_feedback"
+  ],
+  "search_on_off": [
+    {
+      "sample_id": "VH081",
+      "topic_id": "T01_EUROPE_HEAT",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH080",
+      "topic_id": "T02_BRAZIL_ELECTION",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH084",
+      "topic_id": "T03_WHITE_HOUSE_AI",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH087",
+      "topic_id": "T04_HORMUZ",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH086",
+      "topic_id": "T05_SPAIN_HOUSING",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH085",
+      "topic_id": "T06_IRAQ_WITHDRAWAL",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH083",
+      "topic_id": "T07_ARCTIC_ICE",
+      "group": "2026_news"
+    },
+    {
+      "sample_id": "VH101",
+      "topic_id": "T08_SUEZ",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH096",
+      "topic_id": "T09_PANAMA",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH093",
+      "topic_id": "T10_ASML",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH105",
+      "topic_id": "T11_LITHIUM",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH095",
+      "topic_id": "T12_SOLAR_COST",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH100",
+      "topic_id": "T13_OFFSHORE_WIND",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH088",
+      "topic_id": "T14_AI_DATACENTER_POWER",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH089",
+      "topic_id": "T15_SPACEX_RECOVERY",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH092",
+      "topic_id": "T16_MOON_RETURN",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH107",
+      "topic_id": "T17_HIGH_SPEED_RAIL",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH102",
+      "topic_id": "T18_NETHERLANDS_WATER",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH098",
+      "topic_id": "T19_JAPAN_SEISMIC_BUILDINGS",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH104",
+      "topic_id": "T20_DUBAI_AVIATION",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH106",
+      "topic_id": "T21_CONTAINER_TRADE",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH091",
+      "topic_id": "T22_TOYOTA_HYBRID",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH097",
+      "topic_id": "T23_INSTANT_NOODLES",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH094",
+      "topic_id": "T24_COFFEE_PRICE",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH103",
+      "topic_id": "T25_BANANAS",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH090",
+      "topic_id": "T26_ZARA",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH099",
+      "topic_id": "T27_LOS_ANGELES_FIRE",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH119",
+      "topic_id": "T28_FILM_POSTERS",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH108",
+      "topic_id": "T29_TAYLOR_SWIFT",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH109",
+      "topic_id": "T30_JURASSIC_PARK",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH111",
+      "topic_id": "T31_DRAGON_BALL",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH113",
+      "topic_id": "T32_WORLD_CUP_VAR",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH110",
+      "topic_id": "T33_MONA_LISA",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH116",
+      "topic_id": "T34_SPRING_FESTIVAL",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH114",
+      "topic_id": "T35_CHRISTMAS",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH117",
+      "topic_id": "T36_TITANIC",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH118",
+      "topic_id": "T37_SMALLPOX_VACCINATION",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH115",
+      "topic_id": "T38_MICROWAVE_HEATING",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH112",
+      "topic_id": "T39_NONSTICK_COATINGS",
+      "group": "other"
+    },
+    {
+      "sample_id": "VH120",
+      "topic_id": "T40_SUPER_MARIO_LEARNING",
+      "group": "other"
+    }
+  ]
+}

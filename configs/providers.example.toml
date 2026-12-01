@@ -1,0 +1,12 @@
+# Copy to a local file. Set LLM_API_KEY and VLM_API_KEY in your environment.
+# Replace each URL, model ID and API mode with values supported by your provider.
+
+[llm]
+base_url = "https://api.example.com/v1"
+model = "replace-with-text-model"
+api_mode = "responses"
+
+[vlm]
+base_url = "https://api.example.com/v1"
+model = "replace-with-vision-model"
+api_mode = "responses"

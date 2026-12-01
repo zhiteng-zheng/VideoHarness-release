@@ -1,0 +1,10 @@
+numpy==2.4.6
+scipy==1.17.1
+Pillow==11.3.0
+jsonschema==4.26.0
+requests==2.34.2
+PyYAML==6.0.3
+imageio-ffmpeg==0.6.0
+playwright==1.55.0
+huggingface-hub==0.36.2
+edge-tts==7.2.8

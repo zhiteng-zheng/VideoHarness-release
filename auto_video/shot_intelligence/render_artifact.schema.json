@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/render_artifact.schema.json",
+  "title": "Phase 4A Render Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "timeline_id", "output_path", "duration", "width",
+    "height", "fps", "codec", "file_size", "sha256", "rendered_at",
+    "warnings", "source_manifest", "render_config_id", "render_run_dir",
+    "command_log", "stdout_log", "stderr_log"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "timeline_id": {"type": "string", "minLength": 1},
+    "output_path": {"type": "string", "minLength": 1},
+    "duration": {"type": "number", "exclusiveMinimum": 0},
+    "width": {"type": "integer", "minimum": 2},
+    "height": {"type": "integer", "minimum": 2},
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "codec": {"type": "string", "minLength": 1},
+    "file_size": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "rendered_at": {"type": "string", "format": "date-time"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "source_manifest": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/sourceManifestEntry"}
+    },
+    "render_config_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "render_run_dir": {"type": "string", "minLength": 1},
+    "command_log": {"type": "string", "minLength": 1},
+    "stdout_log": {"type": "string", "minLength": 1},
+    "stderr_log": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sourceManifestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id", "beat_id", "asset_id", "source_type", "source_path",
+        "source_in", "source_out", "timeline_start", "timeline_end",
+        "media_kind", "source_sha256", "command_index"
+      ],
+      "properties": {
+        "clip_id": {"type": "string", "minLength": 1},
+        "beat_id": {"type": "string", "minLength": 1},
+        "asset_id": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["original", "broll"]},
+        "source_path": {"type": "string", "minLength": 1},
+        "source_in": {"type": "number", "minimum": 0},
+        "source_out": {"type": "number", "exclusiveMinimum": 0},
+        "timeline_start": {"type": "number", "minimum": 0},
+        "timeline_end": {"type": "number", "exclusiveMinimum": 0},
+        "media_kind": {"enum": ["image", "video"]},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "command_index": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+The web_search/gen_searcher_runtime adapter derives from the released web tools of Gen-Searcher.
+Upstream source: https://github.com/tulerfeng/Gen-Searcher/tree/e5078d31859bafee6b6b610f0cd40095cc72e2a4
+The enclosing upstream Apache-2.0 and MIT license texts accompany this notice.
+Original source files referenced by adapter comments are available at the pinned upstream revision.

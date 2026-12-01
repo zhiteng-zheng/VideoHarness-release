@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/global-story-plan-1.1.0.json",
+  "title": "Global Script-First Story Plan 1.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "request_fingerprint", "corpus_fingerprint", "provider_fingerprint", "attempt", "title", "thesis", "chapters", "beat_evidence", "fingerprint"],
+  "properties": {
+    "schema_version": {"enum": ["1.0.0", "1.1.0"]},
+    "project_id": {"$ref": "#/$defs/id"},
+    "request_fingerprint": {"$ref": "#/$defs/sha256"},
+    "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "provider_fingerprint": {"$ref": "#/$defs/sha256"},
+    "attempt": {"type": "integer", "minimum": 1, "maximum": 3},
+    "title": {"type": "string", "minLength": 1},
+    "thesis": {"type": "string", "minLength": 1},
+    "editorial_brief": {"$ref": "#/$defs/editorialBrief"},
+    "chapters": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/chapter"}},
+    "beat_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beatEvidence"}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"const": "1.1.0"}}},
+      "then": {"required": ["editorial_brief"]}
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": "1.0.0"}}},
+      "then": {"not": {"required": ["editorial_brief"]}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "strings": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "editorialBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "user_instruction", "target_audience", "central_question", "angle", "desired_takeaway", "narrative_strategy", "must_cover", "avoid"],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "user_instruction": {"type": "string"},
+        "target_audience": {"type": "string", "minLength": 1},
+        "central_question": {"type": "string", "minLength": 1},
+        "angle": {"type": "string", "minLength": 1},
+        "desired_takeaway": {"type": "string", "minLength": 1},
+        "narrative_strategy": {"type": "string", "minLength": 1},
+        "must_cover": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "avoid": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapter_id", "title", "objective", "source_ids", "evidence_refs"],
+      "properties": {
+        "chapter_id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "objective": {"type": "string", "minLength": 1},
+        "source_ids": {"$ref": "#/$defs/strings"},
+        "evidence_refs": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "beatEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["beat_id", "claim_text", "evidence_refs", "allowed_source_ids"],
+      "properties": {
+        "beat_id": {"type": "string", "minLength": 1},
+        "claim_text": {"type": "string", "minLength": 1},
+        "evidence_refs": {
+          "$ref": "#/$defs/strings",
+          "description": "Qualified transcript citations for the narration claim. Citation ownership is independent of the visual route; this may be empty when the beat relies on an analyzed visual route pending shot retrieval and VLM validation, even if that source has unrelated transcript rows."
+        },
+        "allowed_source_ids": {
+          "$ref": "#/$defs/strings",
+          "description": "Hard visual retrieval source IDs only. A transcript citation source does not belong here unless its footage is intentionally eligible for the beat."
+        }
+      }
+    }
+  }
+}

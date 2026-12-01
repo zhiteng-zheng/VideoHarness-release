@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/multi_source_assignment.schema.json",
+  "title": "Multi-Source Assignment Plan 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "project_id", "narrative_beats_fingerprint", "corpus_fingerprint", "routing_plan_fingerprint", "candidate_pool_fingerprint", "narration_fingerprint", "beat_duration_strategy", "minimum_clip_duration", "prefer_source_diversity", "assignments", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "project_id": {"type": "string", "minLength": 1},
+    "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"}, "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+    "routing_plan_fingerprint": {"$ref": "#/$defs/sha256"}, "candidate_pool_fingerprint": {"$ref": "#/$defs/sha256"},
+    "narration_fingerprint": {"$ref": "#/$defs/sha256"},
+    "beat_duration_strategy": {
+      "enum": [
+        "text-weighted-external-narration-v1",
+        "known-text-audio-aligned-narration-v1"
+      ]
+    },
+    "minimum_clip_duration": {"type": "number", "exclusiveMinimum": 0},
+    "prefer_source_diversity": {"type": "boolean"},
+    "assignments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beatAssignment"}},
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "beatAssignment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["beat_id", "target_duration", "items"],
+      "properties": {
+        "beat_id": {"type": "string", "minLength": 1}, "target_duration": {"type": "number", "exclusiveMinimum": 0},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}}
+      }
+    },
+    "item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["assignment_id", "beat_id", "source_id", "qualified_shot_id", "shot_id", "source_start", "source_end", "assigned_duration", "candidate_rank", "candidate_score"],
+      "properties": {
+        "assignment_id": {"type": "string", "pattern": "^assignment_[0-9]{4,}$"}, "beat_id": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}, "qualified_shot_id": {"type": "string", "pattern": "^[^:]+::[^:]+$"},
+        "shot_id": {"type": "string", "minLength": 1}, "source_start": {"type": "number", "minimum": 0},
+        "source_end": {"type": "number", "exclusiveMinimum": 0}, "assigned_duration": {"type": "number", "exclusiveMinimum": 0},
+        "candidate_rank": {"type": "integer", "minimum": 1}, "candidate_score": {"type": "number", "minimum": -1, "maximum": 1}
+      }
+    }
+  }
+}

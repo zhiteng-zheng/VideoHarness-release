@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/beat_audio_map.schema.json",
+  "title": "Narrative Beat Source Audio Map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "transcript_id", "source_video", "mapping_policy", "beats"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "transcript_id": {"type": "string", "minLength": 1},
+    "source_video": {"type": "string", "minLength": 1},
+    "mapping_policy": {"type": "string", "minLength": 1},
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "beat_id", "source_start", "source_end", "duration",
+          "transcript_segment_ids", "text_sha256"
+        ],
+        "properties": {
+          "beat_id": {"type": "string", "minLength": 1},
+          "source_start": {"type": "number", "minimum": 0},
+          "source_end": {"type": "number", "exclusiveMinimum": 0},
+          "duration": {"type": "number", "exclusiveMinimum": 0},
+          "transcript_segment_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

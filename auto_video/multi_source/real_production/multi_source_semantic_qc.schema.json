@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/multi_source_semantic_qc-1.0.0.json",
+  "title": "Multi-Source Semantic QC 1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "project_id", "production_candidate_pool_fingerprint", "assignment_fingerprint", "timeline_fingerprint", "final_media_fingerprint", "technical_qc_fingerprint", "beat_coverage", "semantic_quality", "entity_consistency", "visual_quality", "redundancy", "narrative_continuity", "technical_gate_passed", "gate_passed", "gate_failures", "warnings", "fingerprint"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "project_id": {"type": "string", "minLength": 1},
+    "production_candidate_pool_fingerprint": {"$ref": "#/$defs/sha"},
+    "assignment_fingerprint": {"$ref": "#/$defs/sha"}, "timeline_fingerprint": {"$ref": "#/$defs/sha"},
+    "final_media_fingerprint": {"$ref": "#/$defs/sha"}, "technical_qc_fingerprint": {"$ref": "#/$defs/sha"},
+    "beat_coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["beat_count", "assigned_beat_count", "empty_candidate_beat_count", "insufficient_candidate_beat_count", "duration_coverage_ratio"],
+      "properties": {"beat_count": {"$ref": "#/$defs/count"}, "assigned_beat_count": {"$ref": "#/$defs/count"}, "empty_candidate_beat_count": {"$ref": "#/$defs/count"}, "insufficient_candidate_beat_count": {"$ref": "#/$defs/count"}, "duration_coverage_ratio": {"type": "number", "minimum": 0.0}}
+    },
+    "semantic_quality": {
+      "type": "object", "additionalProperties": false,
+      "required": ["average_selected_semantic_score", "minimum_selected_semantic_score", "average_selected_vlm_evidence", "low_confidence_selected_count", "selected_rank_distribution", "policy_thresholds"],
+      "properties": {"average_selected_semantic_score": {"$ref": "#/$defs/score"}, "minimum_selected_semantic_score": {"$ref": "#/$defs/score"}, "average_selected_vlm_evidence": {"$ref": "#/$defs/score"}, "low_confidence_selected_count": {"$ref": "#/$defs/count"}, "selected_rank_distribution": {"type": "array", "items": {"type": "integer", "minimum": 1}}, "policy_thresholds": {"type": "object", "additionalProperties": false, "required": ["minimum_narrative_fit", "minimum_vlm_evidence", "minimum_quality_score"], "properties": {"minimum_narrative_fit": {"$ref": "#/$defs/score"}, "minimum_vlm_evidence": {"$ref": "#/$defs/score"}, "minimum_quality_score": {"$ref": "#/$defs/score"}}}}
+    },
+    "entity_consistency": {"type": "object", "additionalProperties": false, "required": ["mismatch_count", "unknown_count", "identity_evidence_coverage"], "properties": {"mismatch_count": {"$ref": "#/$defs/count"}, "unknown_count": {"$ref": "#/$defs/count"}, "identity_evidence_coverage": {"$ref": "#/$defs/score"}}},
+    "visual_quality": {"type": "object", "additionalProperties": false, "required": ["low_quality_selected_count", "transition_frame_selected_count", "black_selected_count", "frozen_selected_count", "frozen_signal_available", "very_short_clip_count"], "properties": {"low_quality_selected_count": {"$ref": "#/$defs/count"}, "transition_frame_selected_count": {"$ref": "#/$defs/count"}, "black_selected_count": {"$ref": "#/$defs/count"}, "frozen_selected_count": {"$ref": "#/$defs/count"}, "frozen_signal_available": {"type": "boolean"}, "very_short_clip_count": {"$ref": "#/$defs/count"}}},
+    "redundancy": {"type": "object", "additionalProperties": false, "required": ["exact_interval_duplicate_count", "overlapping_interval_count", "repeated_qualified_shot_count", "near_duplicate_visual_warning_count", "near_duplicate_signal"], "properties": {"exact_interval_duplicate_count": {"$ref": "#/$defs/count"}, "overlapping_interval_count": {"$ref": "#/$defs/count"}, "repeated_qualified_shot_count": {"$ref": "#/$defs/count"}, "near_duplicate_visual_warning_count": {"$ref": "#/$defs/count"}, "near_duplicate_signal": {"type": "string", "minLength": 1}}},
+    "narrative_continuity": {"type": "object", "additionalProperties": false, "required": ["source_transition_count", "rapid_source_oscillation_warning_count", "repeated_visual_topic_warning_count", "beat_order_valid", "timeline_coverage_ratio"], "properties": {"source_transition_count": {"$ref": "#/$defs/count"}, "rapid_source_oscillation_warning_count": {"$ref": "#/$defs/count"}, "repeated_visual_topic_warning_count": {"$ref": "#/$defs/count"}, "beat_order_valid": {"type": "boolean"}, "timeline_coverage_ratio": {"type": "number", "minimum": 0.0}}},
+    "technical_gate_passed": {"type": "boolean"}, "gate_passed": {"type": "boolean"},
+    "gate_failures": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "warnings": {"type": "array", "items": {"type": "string", "minLength": 1}}, "fingerprint": {"$ref": "#/$defs/sha"}
+  },
+  "$defs": {"sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "count": {"type": "integer", "minimum": 0}, "score": {"type": "number", "minimum": 0.0, "maximum": 1.0}}
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/edit_decisions.schema.json",
+  "title": "Edit Decisions",
+  "type": "object",
+  "required": ["schema_version", "source_alignment_plan", "planner", "decisions"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "source_alignment_plan": {"type": "string"},
+    "planner": {"type": "object"},
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/editDecision"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "durationStrategy": {
+      "type": "object",
+      "required": ["preferred_duration", "reason"],
+      "properties": {
+        "preferred_duration": {"type": "number", "exclusiveMinimum": 0},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "editingAction": {
+      "type": "object",
+      "required": ["type", "reason"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["hold", "zoom", "cut", "overlay"]
+        },
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "editDecision": {
+      "type": "object",
+      "required": [
+        "edit_id",
+        "beat_id",
+        "shot_id",
+        "role",
+        "duration_strategy",
+        "editing_actions",
+        "transition_reason",
+        "confidence"
+      ],
+      "properties": {
+        "edit_id": {"type": "string", "minLength": 1},
+        "beat_id": {"type": "string", "minLength": 1},
+        "shot_id": {"type": "string", "minLength": 1},
+        "role": {
+          "type": "string",
+          "enum": ["a_roll", "b_roll", "establishing", "transition"]
+        },
+        "duration_strategy": {"$ref": "#/$defs/durationStrategy"},
+        "editing_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/editingAction"}
+        },
+        "transition_reason": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

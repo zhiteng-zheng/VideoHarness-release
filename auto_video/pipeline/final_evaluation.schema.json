@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/pipeline/final_evaluation.schema.json",
+  "title": "Phase 5A Final Technical Evaluation",
+  "type": "object",
+  "required": ["schema_version", "pipeline_id", "timeline_id", "metrics", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "pipeline_id": {"type": "string", "pattern": "^pipeline_[0-9a-f]{16}$"},
+    "timeline_id": {"type": "string", "minLength": 1},
+    "metrics": {
+      "type": "object",
+      "required": ["render_success", "duration", "shot_count", "unique_asset_count", "visual_evidence_coverage", "speech_alignment", "render_validation"],
+      "properties": {
+        "render_success": {"type": "boolean"},
+        "duration": {"type": "number", "minimum": 0},
+        "shot_count": {"type": "integer", "minimum": 0},
+        "unique_asset_count": {"type": "integer", "minimum": 0},
+        "visual_evidence_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "speech_alignment": {"type": "object"},
+        "render_validation": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

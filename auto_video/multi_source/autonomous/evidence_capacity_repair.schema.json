@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-video.local/schemas/evidence-capacity-repair-1.0.0.json",
+  "title": "Evidence Capacity Repair History 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "project_id", "request_fingerprint",
+    "maximum_attempts", "revisions", "fingerprint"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project_id": {"$ref": "#/$defs/logical_id"},
+    "request_fingerprint": {"$ref": "#/$defs/sha256"},
+    "maximum_attempts": {"enum": [2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]},
+    "revisions": {
+      "type": "array",
+      "maxItems": 17,
+      "items": {"$ref": "#/$defs/revision"}
+    },
+    "fingerprint": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "logical_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "artifact_fingerprints": {
+      "oneOf": [
+        {"$ref": "#/$defs/legacy_artifact_fingerprints"},
+        {"$ref": "#/$defs/visual_artifact_fingerprints"}
+      ]
+    },
+    "legacy_artifact_fingerprints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "story_plan", "unified_script", "narrative_beats",
+        "routing_plan", "planning_critic", "narration_artifact"
+      ],
+      "properties": {
+        "story_plan": {"$ref": "#/$defs/sha256"},
+        "unified_script": {"$ref": "#/$defs/sha256"},
+        "narrative_beats": {"$ref": "#/$defs/sha256"},
+        "routing_plan": {"$ref": "#/$defs/sha256"},
+        "planning_critic": {"$ref": "#/$defs/sha256"},
+        "narration_artifact": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "visual_artifact_fingerprints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "story_plan", "unified_script", "narrative_beats",
+        "routing_plan", "visual_beats", "visual_routing_plan",
+        "visual_decomposition", "planning_critic", "narration_artifact"
+      ],
+      "properties": {
+        "story_plan": {"$ref": "#/$defs/sha256"},
+        "unified_script": {"$ref": "#/$defs/sha256"},
+        "narrative_beats": {"$ref": "#/$defs/sha256"},
+        "routing_plan": {"$ref": "#/$defs/sha256"},
+        "visual_beats": {"$ref": "#/$defs/sha256"},
+        "visual_routing_plan": {"$ref": "#/$defs/sha256"},
+        "visual_decomposition": {"$ref": "#/$defs/sha256"},
+        "planning_critic": {"$ref": "#/$defs/sha256"},
+        "narration_artifact": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "accepted_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualified_shot_id", "source_id", "source_start", "source_end",
+        "safe_duration", "score", "shot_description"
+      ],
+      "properties": {
+        "qualified_shot_id": {"type": "string", "pattern": "^[^:]+::[^:]+$"},
+        "source_id": {"$ref": "#/$defs/logical_id"},
+        "source_start": {"type": "number", "minimum": 0},
+        "source_end": {"type": "number", "exclusiveMinimum": 0},
+        "safe_duration": {"type": "number", "minimum": 0},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "shot_description": {"type": "string"}
+      }
+    },
+    "beat_capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "dependentRequired": {
+        "optimistic_eligible_capacity": [
+          "global_assignment_selected_duration",
+          "globally_conflicting_qualified_shot_ids"
+        ],
+        "global_assignment_selected_duration": [
+          "optimistic_eligible_capacity",
+          "globally_conflicting_qualified_shot_ids"
+        ],
+        "globally_conflicting_qualified_shot_ids": [
+          "optimistic_eligible_capacity",
+          "global_assignment_selected_duration"
+        ]
+      },
+      "required": [
+        "beat_id", "text", "routing_mode", "allowed_source_ids",
+        "target_duration", "eligible_capacity", "shortfall",
+        "accepted_candidate_count", "accepted_evidence"
+      ],
+      "properties": {
+        "beat_id": {"$ref": "#/$defs/logical_id"},
+        "text": {
+          "description": "May be empty only for a feasible visual-only child; semantic validation requires non-empty text for every infeasible beat.",
+          "type": "string"
+        },
+        "routing_mode": {"enum": ["exclusive", "multi_source"]},
+        "allowed_source_ids": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/logical_id"}
+        },
+        "required_distinct_source_count": {"type": "integer", "minimum": 1},
+        "eligible_distinct_source_count": {"type": "integer", "minimum": 0},
+        "eligible_distinct_source_ids": {
+          "type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/logical_id"}
+        },
+        "distinct_source_shortfall": {"type": "integer", "minimum": 0},
+        "minimum_distinct_source_duration": {"type": "number", "minimum": 0},
+        "distinct_source_duration_shortfall": {"type": "number", "minimum": 0},
+        "target_duration": {"type": "number", "minimum": 0},
+        "eligible_capacity": {"type": "number", "minimum": 0},
+        "shortfall": {"type": "number", "minimum": 0},
+        "accepted_candidate_count": {"type": "integer", "minimum": 0},
+        "accepted_evidence": {
+          "type": "array", "items": {"$ref": "#/$defs/accepted_evidence"}
+        },
+        "optimistic_eligible_capacity": {"type": "number", "minimum": 0},
+        "global_assignment_selected_duration": {"type": "number", "minimum": 0},
+        "globally_conflicting_qualified_shot_ids": {
+          "type": "array", "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[^:]+::[^:]+$"}
+        }
+      }
+    },
+    "capacity_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"required": ["global_assignment_residual"]},
+          "then": {
+            "properties": {
+              "complexity": {
+                "pattern": "^global_unique_shot_scarcity assignment-residual(?:\\s|$)"
+              },
+              "infeasible_beat_ids": {"maxItems": 1},
+              "beat_capacities": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "optimistic_eligible_capacity",
+                    "global_assignment_selected_duration",
+                    "globally_conflicting_qualified_shot_ids"
+                  ]
+                },
+                "minContains": 1,
+                "maxContains": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["complexity"],
+            "properties": {
+              "complexity": {
+                "pattern": "^global_unique_shot_scarcity assignment-residual(?:\\s|$)"
+              }
+            }
+          },
+          "then": {"required": ["global_assignment_residual"]}
+        },
+        {
+          "if": {"required": ["global_assignment_conflict"]},
+          "then": {
+            "properties": {
+              "complexity": {
+                "pattern": "^global_assignment_contention(?:\\s|$)"
+              }
+            },
+            "not": {"required": ["global_assignment_residual"]}
+          }
+        },
+        {
+          "if": {
+            "required": ["complexity"],
+            "properties": {
+              "complexity": {
+                "pattern": "^global_assignment_contention(?:\\s|$)"
+              }
+            }
+          },
+          "then": {"required": ["global_assignment_conflict"]}
+        },
+        {
+          "if": {"not": {"required": ["global_assignment_residual"]}},
+          "then": {
+            "properties": {
+              "beat_capacities": {
+                "items": {
+                  "not": {
+                    "anyOf": [
+                      {"required": ["optimistic_eligible_capacity"]},
+                      {"required": ["global_assignment_selected_duration"]},
+                      {"required": ["globally_conflicting_qualified_shot_ids"]}
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "schema_version", "project_id", "corpus_fingerprint",
+        "narrative_beats_fingerprint", "routing_plan_fingerprint",
+        "production_candidate_pool_fingerprint", "narration_fingerprint",
+        "narration_duration", "assignment_policy", "available_source_ids",
+        "beat_capacities", "infeasible_beat_ids", "complexity", "fingerprint"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "project_id": {"$ref": "#/$defs/logical_id"},
+        "corpus_fingerprint": {"$ref": "#/$defs/sha256"},
+        "narrative_beats_fingerprint": {"$ref": "#/$defs/sha256"},
+        "routing_plan_fingerprint": {"$ref": "#/$defs/sha256"},
+        "production_candidate_pool_fingerprint": {"$ref": "#/$defs/sha256"},
+        "narration_fingerprint": {"$ref": "#/$defs/sha256"},
+        "narration_duration": {"type": "number", "exclusiveMinimum": 0},
+        "beat_duration_strategy": {
+          "enum": [
+            "text-weighted-external-narration-v1",
+            "known-text-audio-aligned-narration-v1"
+          ]
+        },
+        "assignment_policy": {
+          "type": "object", "additionalProperties": false,
+          "required": [
+            "minimum_clip_duration", "maximum_clip_duration",
+            "transition_buffer_seconds", "prefer_source_diversity",
+            "full_safe_shot_preferred"
+          ],
+          "properties": {
+            "minimum_clip_duration": {"type": "number", "exclusiveMinimum": 0},
+            "maximum_clip_duration": {"type": "number", "exclusiveMinimum": 0},
+            "transition_buffer_seconds": {"type": "number", "minimum": 0},
+            "prefer_source_diversity": {"type": "boolean"},
+            "source_video_bounds": {
+              "description": "Actual decodable video-stream bounds on the normalized source clock.",
+              "type": "object",
+              "propertyNames": {"type": "string", "minLength": 1},
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "number", "minimum": 0}
+              }
+            },
+            "visual_profile": {
+              "enum": ["pre_motion_visual_v1", "optimized_visual_v1"]
+            },
+            "preferred_source_ranges": {
+              "type": "object",
+              "propertyNames": {"type": "string", "minLength": 1},
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "number"}
+              }
+            },
+            "motion_safe_source_ranges": {
+              "description": "Deprecated read compatibility for pre-semantic-evidence-interval-v1 repair history; never emitted by the current pipeline.",
+              "type": "object",
+              "propertyNames": {"type": "string", "minLength": 1},
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {"type": "number"}
+                }
+              }
+            },
+            "excluded_qualified_shot_ids": {
+              "description": "Deprecated read compatibility for pre-semantic-evidence-interval-v1 repair history; never emitted by the current pipeline.",
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "full_safe_shot_preferred": {"const": true},
+            "unique_qualified_shot_required": {
+              "description": "Current writers always emit this field. Its absence is accepted only for legacy repair-history compatibility and restores as false.",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "available_source_ids": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/logical_id"}
+        },
+        "beat_capacities": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/beat_capacity"}
+        },
+        "infeasible_beat_ids": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/logical_id"}
+        },
+        "global_assignment_residual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "beat_id", "selected_duration", "uncovered_duration",
+            "globally_conflicting_qualified_shot_ids",
+            "acceptance_gates_changed", "duplicate_policy_changed"
+          ],
+          "properties": {
+            "beat_id": {"$ref": "#/$defs/logical_id"},
+            "selected_duration": {"type": "number", "minimum": 0},
+            "uncovered_duration": {
+              "type": "number", "exclusiveMinimum": 0.000001
+            },
+            "globally_conflicting_qualified_shot_ids": {
+              "type": "array", "uniqueItems": true,
+              "items": {"type": "string", "pattern": "^[^:]+::[^:]+$"}
+            },
+            "acceptance_gates_changed": {"const": false},
+            "duplicate_policy_changed": {"const": false}
+          }
+        },
+        "global_assignment_conflict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "diagnosis_kind", "original_solver_status",
+            "original_solver_message", "confirmation_solver_status",
+            "confirmation_solver_message",
+            "same_exact_model_confirmed_infeasible",
+            "correction_solver_status", "correction_optimal",
+            "minimum_relaxed_beat_count", "relief_target_beat_ids",
+            "conflict_groups", "acceptance_gates_changed",
+            "duplicate_policy_changed", "script_changed",
+            "synthetic_material_witness_status",
+            "synthetic_material_witness_validated",
+            "existing_coefficients_rhs_bounds_unchanged",
+            "synthetic_route_extension_applied",
+            "material_repair_authorized"
+          ],
+          "properties": {
+            "diagnosis_kind": {
+              "const": "minimum_beat_relaxation_feasibility"
+            },
+            "original_solver_status": {"const": 2},
+            "original_solver_message": {"type": "string", "minLength": 1},
+            "confirmation_solver_status": {"const": 2},
+            "confirmation_solver_message": {"type": "string", "minLength": 1},
+            "same_exact_model_confirmed_infeasible": {"const": true},
+            "correction_solver_status": {"const": 0},
+            "correction_optimal": {"const": true},
+            "minimum_relaxed_beat_count": {"type": "integer", "minimum": 1},
+            "relief_target_beat_ids": {
+              "type": "array", "minItems": 1, "uniqueItems": true,
+              "items": {"$ref": "#/$defs/logical_id"}
+            },
+            "conflict_groups": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "relief_target_beat_id", "beat_ids", "qualified_shot_ids",
+                  "source_ids", "required_new_unique_shot_count",
+                  "witness_new_accepted_duration_seconds",
+                  "synthetic_source_count", "reason"
+                ],
+                "properties": {
+                  "relief_target_beat_id": {"$ref": "#/$defs/logical_id"},
+                  "beat_ids": {
+                    "type": "array", "minItems": 1, "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/logical_id"}
+                  },
+                  "qualified_shot_ids": {
+                    "type": "array", "uniqueItems": true,
+                    "items": {"type": "string", "pattern": "^[^:]+::[^:]+$"}
+                  },
+                  "source_ids": {
+                    "type": "array", "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/logical_id"}
+                  },
+                  "required_new_unique_shot_count": {
+                    "type": "integer", "minimum": 1
+                  },
+                  "witness_new_accepted_duration_seconds": {
+                    "type": "number", "exclusiveMinimum": 0.000001
+                  },
+                  "synthetic_source_count": {"type": "integer", "minimum": 1},
+                  "reason": {"type": "string", "minLength": 1}
+                }
+              }
+            },
+            "acceptance_gates_changed": {"const": false},
+            "duplicate_policy_changed": {"const": false},
+            "script_changed": {"const": false},
+            "synthetic_material_witness_status": {"type": "integer", "minimum": 0},
+            "synthetic_material_witness_validated": {"const": true},
+            "existing_coefficients_rhs_bounds_unchanged": {"const": true},
+            "synthetic_route_extension_applied": {"const": true},
+            "material_repair_authorized": {"const": true}
+          }
+        },
+        "complexity": {"type": "string", "minLength": 1},
+        "fingerprint": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision", "status", "trigger", "capacity_report", "planner_feedback",
+        "revision_path", "prior_artifacts", "new_artifacts", "error", "fingerprint"
+      ],
+      "properties": {
+        "revision": {"type": "integer", "minimum": 1, "maximum": 17},
+        "status": {"enum": ["pending", "completed", "failed"]},
+        "trigger": {"type": "string", "minLength": 1},
+        "capacity_report": {"$ref": "#/$defs/capacity_report"},
+        "planner_feedback": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "revision_path": {
+          "type": "string",
+          "pattern": "^planning_revisions/evidence_capacity_[0-9]{3}$"
+        },
+        "prior_artifacts": {"$ref": "#/$defs/artifact_fingerprints"},
+        "new_artifacts": {
+          "anyOf": [{"$ref": "#/$defs/artifact_fingerprints"}, {"type": "null"}]
+        },
+        "error": {"type": ["string", "null"]},
+        "fingerprint": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

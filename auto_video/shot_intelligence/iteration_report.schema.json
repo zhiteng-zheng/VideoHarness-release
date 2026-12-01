@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/iteration_report.schema.json",
+  "title": "Closed-loop Editing Agent Iteration Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "controller", "initial_timeline_id", "final_timeline_id", "max_iterations",
+    "score_threshold", "initial_score", "final_score", "total_score_improvement",
+    "stop_reason", "iterations"
+  ],
+  "properties": {
+    "controller": {"type": "string", "minLength": 1},
+    "initial_timeline_id": {"type": "string", "minLength": 1},
+    "final_timeline_id": {"type": "string", "minLength": 1},
+    "max_iterations": {"type": "integer", "minimum": 1},
+    "score_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+    "initial_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "final_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "total_score_improvement": {"type": "number", "minimum": -1, "maximum": 1},
+    "stop_reason": {
+      "enum": [
+        "score_threshold_reached", "no_improvement", "no_valid_repair", "max_iterations"
+      ]
+    },
+    "iterations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/iteration"}
+    }
+  },
+  "$defs": {
+    "iteration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iteration", "input_timeline_id", "output_timeline_id", "score_before",
+        "score_after", "score_improvement", "issues_before", "issues_after",
+        "resolved_issues", "unresolved_issues", "new_issues", "regression_detected",
+        "applied_repairs", "rejected_repairs"
+      ],
+      "properties": {
+        "iteration": {"type": "integer", "minimum": 1},
+        "input_timeline_id": {"type": "string", "minLength": 1},
+        "output_timeline_id": {"type": "string", "minLength": 1},
+        "score_before": {"type": "number", "minimum": 0, "maximum": 1},
+        "score_after": {"type": "number", "minimum": 0, "maximum": 1},
+        "score_improvement": {"type": "number", "minimum": -1, "maximum": 1},
+        "issues_before": {"type": "integer", "minimum": 0},
+        "issues_after": {"type": "integer", "minimum": 0},
+        "resolved_issues": {"type": "array", "items": {"$ref": "#/$defs/issueRef"}},
+        "unresolved_issues": {"type": "array", "items": {"$ref": "#/$defs/issueRef"}},
+        "new_issues": {"type": "array", "items": {"$ref": "#/$defs/issueRef"}},
+        "regression_detected": {"type": "boolean"},
+        "applied_repairs": {"type": "array", "items": {"type": "object"}},
+        "rejected_repairs": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "issueRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip_id", "type", "severity"],
+      "properties": {
+        "clip_id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["low", "medium", "high"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auto-video.local/schemas/editing_agent_decision.schema.json",
+  "title": "Multimodal Editing Agent Decisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "agent", "state_fingerprint", "decisions", "tool_trace"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "agent": {"type": "string", "minLength": 1},
+    "state_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/decision"}
+    },
+    "tool_trace": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/toolTrace"}
+    }
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "nullableNumber": {"type": ["number", "null"]},
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id", "action", "target_clip", "reasoning",
+        "visual_requirement", "confidence", "evidence",
+        "candidate_asset", "target_duration"
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "action": {"enum": ["replace", "extend", "shorten", "keep"]},
+        "target_clip": {"type": "string", "minLength": 1},
+        "reasoning": {"type": "string", "minLength": 1},
+        "visual_requirement": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "candidate_asset": {"$ref": "#/$defs/nullableString"},
+        "target_duration": {"$ref": "#/$defs/nullableNumber"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "reference_id", "claim", "score"],
+      "properties": {
+        "source": {
+          "enum": ["transcript", "narrative_beat", "shot_catalog", "critic", "repair", "vlm_critic", "tool"]
+        },
+        "reference_id": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "score": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "toolTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["call_id", "tool", "arguments", "result"],
+      "properties": {
+        "call_id": {"type": "string", "minLength": 1},
+        "tool": {"type": "string", "minLength": 1},
+        "arguments": {"type": "object"},
+        "result": {"type": "object"}
+      }
+    }
+  }
+}
