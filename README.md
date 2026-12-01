@@ -1,7 +1,5 @@
 # Video Harness: Evidence-Constrained Video Editing with Agentic Search
 
-**Zhiteng Zheng · Xiangyu Yue**
-
 [Paper](https://arxiv.org/abs/2611.39366) · [Videos](#selected-videos) · [Quick start](#quick-start) · [Evaluation](evaluation/)
 
 Video Harness researches a topic when additional evidence helps, then writes
@@ -80,20 +78,6 @@ python -m auto_video.multi_source.agent_cli resume --output-dir runs/coffee
 The [evaluation package](evaluation/) provides the 114-topic evaluation set,
 task contracts, judging prompts, and frozen Search ON/OFF and component-ablation
 cohorts. The summarizer builds tables from your evaluation CSVs.
-
-## Citation
-
-```bibtex
-@misc{zheng2026videoharness,
-  title         = {{Video Harness}: Evidence-Constrained Video Editing with Agentic Search},
-  author        = {Zhiteng Zheng and Xiangyu Yue},
-  year          = {2026},
-  eprint        = {2611.39366},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2611.39366}
-}
-```
 
 ## License
 
