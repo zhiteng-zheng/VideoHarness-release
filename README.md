@@ -1,12 +1,27 @@
-# Video Harness: Evidence-Constrained Video Editing with Agentic Search
+<h1 align="center">
+  Video Harness:<br>
+  Evidence-Constrained Video Editing with Agentic Search
+</h1>
 
-[Paper](https://arxiv.org/abs/2611.39366) · [Videos](#selected-videos) · [Quick start](#quick-start) · [Evaluation](evaluation/)
+<p align="center">
+  <strong><a href="https://arxiv.org/abs/2611.39366">Paper</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="#selected-videos">Videos</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="#quick-start">Quick start</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="evaluation/">Evaluation</a></strong>
+</p>
+
+<p align="center">
+  <a href="docs/teaser.pdf">
+    <img src="docs/teaser.png" width="760" alt="Video Harness teaser showing the Panama Canal example">
+  </a>
+</p>
 
 Video Harness researches a topic when additional evidence helps, then writes
 the narration before selecting footage. It assigns shots jointly using visual
 evidence, measured speech timing, and footage-use constraints.
-
-[![Video Harness teaser showing the Panama Canal example](docs/teaser.png)](docs/teaser.pdf)
 
 ## Selected videos
 
@@ -16,11 +31,11 @@ evidence, measured speech timing, and footage-use constraints.
 | [Why AI Is Straining Data-Center Power Supplies](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/02_Why_AI_Is_Straining_Data_Center_Power_Supplies.mp4) | 3:42 |
 | [Replacing a Bicycle Chain, Step by Step](https://github.com/zhiteng-zheng/VideoHarness-release/releases/download/showcase-30/04_Replacing_a_Bicycle_Chain_Step_by_Step.mp4) | 3:16 |
 
-[See all 30 original videos](https://github.com/zhiteng-zheng/VideoHarness-release/releases/tag/showcase-30)
+**[See all 30 original videos](https://github.com/zhiteng-zheng/VideoHarness-release/releases/tag/showcase-30)**
 
 ## Quick start
 
-Install Python 3.11, FFmpeg, and FFprobe. Run the offline example from a clone
+Install **Python 3.11**, **FFmpeg**, and **FFprobe**. Run the offline example from a clone
 of this repository.
 
 ```sh
@@ -30,8 +45,8 @@ python -m pip install -r requirements.txt
 python -m examples.synthetic_demo --output-dir runs/synthetic
 ```
 
-The [synthetic example](examples/) renders
-`runs/synthetic/video/media_production/final.mp4` from generated inputs.
+> The [synthetic example](examples/) renders
+> `runs/synthetic/video/media_production/final.mp4` from generated inputs.
 
 ## Produce a video
 
